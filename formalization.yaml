@@ -1,0 +1,213 @@
+version: v0.4
+
+project:
+  name: Spherical completeness and best approximation for images of multivariable additive polynomial maps over maximal valued fields
+  description: >-
+    Over any maximal valued field K, the image of an additive polynomial map
+    between finite powers of K is spherically complete. For each target, some
+    common input maximizes the least additive valuation of the coordinate
+    errors, equivalently minimizing their supremum in multiplicative notation.
+    There is no restriction on characteristic, rank, residue field or
+    imperfection degree. Both conclusions hold for translates on nonempty
+    solution sets of weak or strict valuation bounds on affine additive
+    polynomials of uniformly bounded height. Maximality is equivalent to
+    simultaneous realization of every finitely satisfiable family of these
+    bounds in each fixed positive finite arity. In positive characteristic a
+    local linear retraction in an elementary extension respects Frobenius on
+    the prescribed subspace. Supporting results concern nests of balls defined
+    by cuts, separated bases, weighted right inverses and separation under
+    Frobenius. A binary Laurent series example gives the optimal joint
+    precision when both coordinates are onto but the target is missed.
+  authors:
+    - name: Peiwei Wu
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+  responsible_maintainers:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+    - name: Peiwei Wu
+  license: MIT
+
+classification:
+  arxiv: [math.AC, math.LO]
+  msc2020: [12J10, 12J25, 12E10, 12L12, 12L10]
+
+# Palomar derives result_origin: source-based from the formalizes relationship.
+sources:
+  - type: paper
+    id: "doi:10.5281/zenodo.25705752"
+    title: Spherical completeness and best approximation for images of multivariable additive polynomial maps over maximal valued fields
+    authors: [Peiwei Wu, Qian Peng]
+    location: "Zenodo preprint, v1.0.1, 28 December 2026 (concept DOI 10.5281/zenodo.25704514)"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Theorem A, Example 1.1, Theorems 2.1 and 2.2, Corollary 2.3 and Lemmas
+      3.1–3.4. The example includes the least odd exponent and the attaining
+      pair for every nonsquare sum.
+  - type: web discussion
+    id: "https://www.valth.eu/Probl.html"
+    title: Open Problem 2
+    authors: [Franz-Viktor Kuhlmann]
+    location: "The Valuation Theory Home Page, Open Problems, 4 February 1999"
+    relationship: background
+    note: >-
+      The scalar specialization addresses the question on spherical completeness
+      of multivariable additive polynomial images over maximal fields. The
+      broader question on arbitrary polynomials lies outside the formal claim.
+  - type: paper
+    id: "arXiv:1003.5683"
+    title: Additive polynomials and their role in the model theory of valued fields
+    authors: [Franz-Viktor Kuhlmann]
+    location: "Logic in Tehran, Lecture Notes in Logic 26 (2006), 160–203, doi:10.1017/9781316755747.012. Posted to arXiv in 2010."
+    relationship: background
+    note: >-
+      The first question of Open Problem 2 concerns translates of additive
+      polynomials in positive characteristic on the whole field. The second
+      asks about extremality in general.
+  - type: paper
+    id: "doi:10.4153/CMB-2002-007-5"
+    title: Images of Additive Polynomials in 𝔽_q((t)) Have the Optimal Approximation Property
+    authors: [Lou van den Dries, Franz-Viktor Kuhlmann]
+    location: "Canadian Mathematical Bulletin 45(1) (2002), 71–79"
+    relationship: background
+    note: >-
+      Theorem 1 uses local compactness for scalar images over Laurent series
+      fields over finite fields. The passage following it on page 72 asks for
+      the extension to all maximal valued fields. Theorem A also treats
+      several outputs evaluated at one input.
+  - type: paper
+    id: "doi:10.2307/2695043"
+    title: Elementary properties of power series fields over finite fields
+    authors: [Franz-Viktor Kuhlmann]
+    location: "The Journal of Symbolic Logic 66(2) (2001), 771–791"
+    relationship: background
+    note: Theorem 5, Lemma 13 and Theorem 15 give the scalar result under a pseudo-directness condition on the sum of images. Theorem A omits that condition.
+  - type: paper
+    id: "doi:10.4171/149-1/10"
+    title: Additive polynomials over perfect fields
+    authors: [Salih Durhan]
+    location: "Valuation Theory in Interaction, EMS Series of Congress Reports (2014), 219–225"
+    relationship: background
+    note: The preprint cites Theorem 1.2 for perfect algebraically maximal fields in positive characteristic. Theorem A assumes maximality and allows imperfect fields.
+  - type: paper
+    id: "doi:10.1017/jsl.2016.6"
+    title: Notes on extremal and tame valued fields
+    authors: [Sylvy Anscombe, Franz-Viktor Kuhlmann]
+    location: "The Journal of Symbolic Logic 81(2) (2016), 400–416"
+    relationship: background
+    note: Theorem 3.4 gives scalar optimal approximation for extremal fields with finite degree over their p-th powers.
+  - type: paper
+    id: "doi:10.1215/S0012-7094-42-00922-0"
+    title: Maximal fields with valuations
+    authors: [Irving Kaplansky]
+    location: "Duke Mathematical Journal 9(2) (1942), 303–321"
+    relationship: background
+    note: Classical background on maximality and spherical completeness. The solution proves the equivalence internally.
+  - type: paper
+    id: "doi:10.1016/j.jalgebra.2020.02.021"
+    title: On valuation independence and defectless extensions of valued fields
+    authors: [Pablo Cubides Kovacsics, Franz-Viktor Kuhlmann, Anna Rzepka]
+    location: "Journal of Algebra 555 (2020), 69–95"
+    relationship: background
+    note: Valuation bases and the finite-dimensional argument recalled before Lemma 3.2.
+  - type: paper
+    id: "doi:10.1007/s11784-014-0157-4"
+    title: The approximation to a fixed point
+    authors: [Sibylla Priess-Crampe, Paulo Ribenboim]
+    location: "Journal of Fixed Point Theory and Applications 14(1) (2013), 41–53"
+    relationship: background
+    note: Theorem 2 is cited for the fixed point argument. The Lean proof uses a minimal displacement ball.
+  - type: paper
+    id: "doi:10.1090/S0002-9939-2011-11020-7"
+    title: Characterization of extremal valued fields
+    authors: [Salih Azgin, Franz-Viktor Kuhlmann, Florian Pop]
+    location: "Proceedings of the American Mathematical Society 140(5) (2012), 1535–1547"
+    relationship: background
+    note: Definition 3.1 and Remark 3.2 inform the preprint's distinction between valuation-ring and whole-field inputs.
+  - type: paper
+    id: "arXiv:2512.06386"
+    title: "Model theory of tame valued fields and beyond: recent developments and open questions"
+    authors: [Franz-Viktor Kuhlmann]
+    location: "arXiv preprint (2025)"
+    relationship: background
+    note: Context for the preprint's discussion of extremality and decidability outside the formalization.
+
+related_formalizations:
+  - id: "doi:10.5281/zenodo.25705752"
+    relationship: builds-on
+    note: >-
+      The authors' ValuedImages-lean4-v1.0.1.tar.xz supplies 18 Lean sources.
+      Seventeen match byte for byte. In ValuedImages/Example.lean the proof that
+      the support is bounded below now has its own name, sectionSeries_bdd.
+      This repository adds the Challenge and Solution modules and comparator.json.
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: Antigravity
+    - method: agent
+      tool_setup: Codex
+  notes: >-
+    Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical
+    framework and proof strategy, and reviewed and revised the manuscript. The
+    authors credit Antigravity and Codex jointly for assistance with proof
+    exploration, Lean formalization, verification scripts and manuscript drafting.
+    Codex also prepared the comparison files and checked the statements and
+    documentation against the manuscript and proof sources.
+
+review:
+  status: agent-reviewed
+  reviewers: [Codex]
+  notes: >-
+    The authors report reviewing the manuscript. Codex compared the 20 selected
+    statements, their definitions and the proof account with the v1.0.1 text and
+    the Solution sources. The project reports a 2026-12-28 Colab High-RAM Linux
+    PASS for lake --wfail build, lake build ValuedImagesChallenge and the
+    6-kernel Comparator run (lake comparator --inadvisably-no-sandbox --config
+    comparator.json --paranoid, exit 0). The reported Solution has zero sorry
+    placeholders and only the permitted axioms propext, Quot.sound and
+    Classical.choice. This evidence concerns the project's own run. No
+    independent human proof review, Palomar submission, approval or registration
+    is claimed.
+
+scope:
+  included: >-
+    Theorem A, Example 1.1, Theorems 2.1 and 2.2, Corollary 2.3 and Lemmas
+    3.1–3.4. The 20 theorems in comparator.json include intermediate results
+    and the lower bound on reindexed Laurent series support. The library also proves
+    separate surjectivity of the example's coordinates and the equivalence of
+    maximality and spherical completeness outside the comparison list.
+  conventions: >-
+    For K in Type u, MaximalField quantifies over extension fields E and
+    value types Δ both in Type u. The base value type is unrestricted.
+    Maximal.lean proves the spherical completeness equivalence and rules out
+    proper immediate extensions in arbitrary universes. AdditivePoly requires
+    a polynomial identity in two disjoint blocks of variables. Lean minimizes
+    the finite supremum of multiplicative error values, with zero for exact
+    agreement or an empty output. Example 1.1 uses additive orders directly.
+    The image theorems allow empty finite index types and empty nests.
+    Realization fixes positive finite arity and one height bound per family.
+    A zero representative gives an equation for a weak bound and an impossible
+    strict bound. Constrained images require a nonempty common solution set.
+    The output height bound may differ from the constraint bound.
+  proof_variants: >-
+    Descent uses a valued ultrapower with spans through heights h and h+1.
+    Finite diagrams supply the comparison data for elementary extensions.
+    The functional on the ambient extension is bounded on V and commutes
+    with Frobenius on D. Interpolation on the powered family gives the
+    correction directly. The weighted matrix inverse is proved separately.
+  exclusions:
+    - Expository remarks and the alternative Hensel-lifting proof
+    - Arbitrary polynomial images on the whole field and the manuscript's counterexample
+    - Extremality for arbitrary polynomials on the valuation ring and its classification
+    - Unbounded heights, infinite tuples, general products of unknowns and disequalities
+    - Decidability of the full first-order theory of 𝔽_p((t))
+    - The companion Python computations and finite checks
+  known_gaps: >-
+    The companion distinguishes earlier manuscript digests from the v1.0.1
+    digest. Its two archived builds concern v1.0.0. The statement comparison
+    used the released v1.0.1 main.tex, including both precision claims of
+    Example 1.1. No missing numbered result was identified. Novelty and
+    priority have not been established.
+  permitted_axioms: [propext, Quot.sound, Classical.choice]

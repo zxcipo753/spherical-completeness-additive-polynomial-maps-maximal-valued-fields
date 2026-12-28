@@ -1,0 +1,31 @@
+{
+  "challenge_module": "ValuedImagesChallenge",
+  "solution_module": "ValuedImagesSolution",
+  "theorem_names": [
+    "ValuedImages.theoremA",
+    "ValuedImages.translated_scalar",
+    "ValuedImages.local_retraction",
+    "ValuedImages.simultaneous_realization",
+    "ValuedImages.realization_iff",
+    "ValuedImages.descend",
+    "ValuedImages.constrained_images",
+    "ValuedImages.constrained",
+    "ValuedImages.cut_nests",
+    "ValuedImages.weighted_cut_nests",
+    "ValuedImages.Sep.extend",
+    "ValuedImages.Sep.independent",
+    "ValuedImages.weighted_inverse",
+    "ValuedImages.frobenius_separation",
+    "ValuedImages.power_basis",
+    "ValuedImages.Binary.joint_iff",
+    "ValuedImages.Binary.origin_best",
+    "ValuedImages.Binary.first_odd",
+    "ValuedImages.Binary.odd_precision",
+    "ValuedImages.Binary.sectionSeries_bdd"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
