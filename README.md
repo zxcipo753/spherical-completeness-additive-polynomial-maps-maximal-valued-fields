@@ -15,6 +15,10 @@ Example 1.1 in the [manuscript](main.pdf) gives a map over $\mathbb F_2((t))$ in
 
 Section 5 distinguishes two questions about arbitrary polynomials. On the whole field the universal assertion fails, as the displayed counterexample shows. The general classification of extremal fields for inputs in the valuation ring remains open. So does first-order decidability of $\mathbb F_p((t))$ in the language of rings.
 
+## Lean 4 formalization
+
+The [companion archive](ValuedImages-lean4-v1.0.1.tar.xz) contains the Lean 4 sources, the compressed proof export and the verification records for all numbered results and Example 1.1. After extraction, see `SCOPE.md` for the statement map and `README.md` for the required tools. The proof of simultaneous realization uses a valued ultrapower. The finite checks below are separate.
+
 ## Reproduce the finite checks
 
 Run the following command in this directory with Python 3.8 or later. The [verifier](verify.py) uses only the standard library, supplies all inputs in memory, and requires no network access or local modules.
@@ -47,4 +51,4 @@ pdflatex -interaction=nonstopmode -halt-on-error -output-directory=../rebuild ma
 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=../rebuild main.tex
 ```
 
-Check the five distributed files listed in [the checksum manifest](SHA256SUMS.txt) with `shasum -a 256 -c SHA256SUMS.txt`. The manifest omits itself and the hidden deposit metadata. The [citation file](CITATION.cff) gives the preferred citation for the preprint.
+Check the six distributed files listed in [the checksum manifest](SHA256SUMS.txt) with `shasum -a 256 -c SHA256SUMS.txt`. The manifest omits itself and the hidden deposit metadata. The [citation file](CITATION.cff) gives the preferred citation for the preprint.

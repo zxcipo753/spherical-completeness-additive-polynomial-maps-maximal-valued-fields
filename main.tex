@@ -689,21 +689,22 @@ language of rings remains open \cite[Open Problem~8]{KuhlmannSurvey}.
 
 \subsection*{Finite checks}
 
-The accompanying program compares the separated-row criterion with
-the existence of a bounded inverse on a pair of columns for \(67\,543\)
-weighted matrices of size \(2\times 3\). Of these, \(36\,424\) have
-ordinary rank two but fail the criterion. It also checks coupled lifts
-over truncated polynomial rings and counts semilinear fixed vectors
-over \(\F_4\) and \(\F_9\). For Example~\ref{ex:common} it compares
-the predicted best precision with the attainable output pairs modulo
-\(t^N\) for \(1\le N\le 9\) on integral inputs. These computations illustrate specific algebraic
-steps. The proof of Theorem~\ref{thm:main}, including the transfer to
-elementary extensions and the intersection of arbitrary nests, is
-independent of them.
+The program compares separation with the existence of a bounded inverse
+on two columns for \(67\,543\) weighted \(2\times 3\) matrices. Of these,
+\(36\,424\) have rank two but fail separation. It tests coupled lifts over
+truncated polynomial rings and counts semilinear fixed vectors over
+\(\F_4\) and \(\F_9\). For Example~\ref{ex:common} it checks the best
+precision for integral inputs modulo \(t^N\), \(1\le N\le 9\).
+The proof is independent of these computations.
+
+\subsection*{Formalization}
+
+The Lean~4 companion proves all numbered results and Example~\ref{ex:common}.
+It uses a valued ultrapower to prove Theorem~\ref{thm:realization}.
 
 \subsection*{Author contributions and use of AI}
 
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
 
 \newpage
 \begin{thebibliography}{10}

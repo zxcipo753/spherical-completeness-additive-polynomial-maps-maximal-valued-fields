@@ -2,7 +2,7 @@ cff-version: 1.2.0
 type: software
 message: "Please cite the accompanying preprint using the preferred citation below."
 title: "Spherical completeness and best approximation for images of multivariable additive polynomial maps over maximal valued fields"
-version: "v1.0.0"
+version: "v1.0.1"
 date-released: "2026-12-28"
 authors:
   - family-names: Wu
