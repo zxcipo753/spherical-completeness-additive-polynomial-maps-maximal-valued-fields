@@ -1,0 +1,771 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=31mm,top=28mm,bottom=30mm,footskip=13mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{
+  pdftitle={Spherical completeness and best approximation for images of multivariable additive polynomial maps over maximal valued fields},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Valuation theory},
+  pdfkeywords={maximal valued fields, additive polynomials, spherical completeness, optimal approximation, Frobenius}
+}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \InputIfFileExists{glyphtounicode-cmex.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\powp}{^{[p]}}
+\newcommand{\gen}[1]{\left\langle #1\right\rangle_K}
+\newcommand{\minv}{v_{\min}}
+\newcommand{\Km}{K^m}
+\newcommand{\Kn}{K^n}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title{\vspace{-18pt}\LARGE Spherical completeness and best approximation\\
+  for images of multivariable additive polynomial maps\\
+  over maximal valued fields}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every maximal valued field \(K\), all positive integers \(n,m\), and every
+additive polynomial map \(P\colon K^n\to K^m\), the image \(P(K^n)\) is
+spherically complete for the minimum coordinate valuation and every
+\(b\in K^m\) has a best approximation in \(P(K^n)\).
+The valuation may have arbitrary rank, and in characteristic \(p>0\) the
+degree \([K:K^p]\) may be infinite. The scalar case answers the additive
+part of Kuhlmann's Open Problem~2 and the question of van den Dries and
+Kuhlmann on extending their Laurent series theorem to all maximal fields.
+In finitely many variables, any finitely satisfiable
+family of valuation lower bounds on affine additive polynomials of
+bounded degree has a common solution in \(K\). In positive characteristic we construct a
+\(K\)-linear retraction on a finite-dimensional subspace of an elementary
+extension. This retraction never lowers valuations and respects the
+Frobenius powers needed to evaluate the polynomials.
+\end{abstract}
+
+\section{The approximation problem}\label{sec:intro}
+
+Given a polynomial map \(P\) and a target \(b\), how closely can one
+approximate all coordinates of \(b\) with a single input to \(P\)?
+Write the valuation of a field \(K\) additively, with value group
+\(\Gamma=vK\) and \(v(0)=\infty\). On a finite power of \(K\) put
+\[
+   \minv(y)=\min_i v(y_i).
+\]
+A best approximation maximizes the precision \(\minv(b-P(x))\), with
+\(\infty\) for an exact solution. The image has the \emph{optimal
+approximation property} if every target has a best approximation.
+
+A valued field is \emph{maximal} if it has no proper valued extension
+preserving its value group and residue field.
+Equivalently, it is spherically complete
+\cite{Kaplansky,KuhlmannPower}. For a subset \(Y\) of \(\Km\), spherical
+completeness means that every nonempty nest of relative closed balls
+\[
+   B_Y(a,\alpha)=\{y\in Y:\minv(y-a)\ge\alpha\},
+   \qquad a\in Y,\quad \alpha\in\Gamma\cup\{\infty\},
+\]
+has nonempty intersection. A nest is a family totally ordered by inclusion.
+
+\begin{maintheorem}\label{thm:main}
+Let \(K\) be a maximal valued field of any characteristic. For all finite
+\(n,m\ge 1\) and every additive polynomial map \(P\colon\Kn\to\Km\),
+the image \(P(\Kn)\) is spherically complete. For each \(b\in\Km\)
+there is \(x_0\in\Kn\) such that
+\[
+   \minv(b-P(x_0))=\max_{x\in\Kn}\minv(b-P(x)).
+\]
+There is no restriction on valuation rank, residue field or imperfection degree.
+\end{maintheorem}
+
+\newpage
+An additive polynomial map satisfies \(P(X+Y)=P(X)+P(Y)\) as a
+polynomial identity. Each coordinate splits as the sum of its restrictions
+to the coordinate axes. In characteristic \(p>0\) the resulting maps have
+the form
+\begin{equation}\label{eq:form}
+   P(x)=\sum_{j=1}^n\sum_{\ell=0}^h a_{j\ell}x_j^{p^\ell},
+      \qquad a_{j\ell}\in\Km .
+\end{equation}
+Indeed, if \(d=p^s u\) with \(p\nmid u\), then the coefficient of
+\(T^{p^s}\) in \((1+T)^d=(1+T^{p^s})^u\) is nonzero.
+For \(u>1\) this is an intermediate coefficient, which additivity
+excludes. In characteristic zero only linear terms survive. Over an
+infinite field it suffices to assume additivity on \(K\)-points.
+Over a finite field the valuation is trivial and the conclusions hold for
+every nonempty image.
+
+\subsection*{The scalar question}
+
+Kuhlmann asked in 1999 whether the image of every multivariable additive
+polynomial over a maximal field is spherically complete
+\cite[Open Problem~2]{KuhlmannList}. In the first part of
+\cite[Open Problem~2]{KuhlmannAdd}, he asks in positive characteristic
+whether \(v(f(x)+c)\) attains a maximum on \(\Kn\) for every additive
+polynomial \(f\) and every \(c\in K\). Such translates are called
+\(p\)-polynomials. Taking \(m=1\) and \(b=-c\) in
+Theorem~\ref{thm:main} gives the desired maximum.
+
+For a scalar additive polynomial, the image in \eqref{eq:form} is a sum of
+one-variable images. Each summand is spherically complete, and Kuhlmann
+proved the conclusion for sums satisfying his pseudo-directness
+condition \cite{KuhlmannPower}. The condition controls cancellation
+between summands of the same value. Van den Dries and Kuhlmann
+\cite[Theorem~1]{DriesKuhlmann} used local compactness to prove optimal
+approximation for every scalar additive polynomial over \(\F_q((t))\).
+Immediately after their theorem they asked whether the same holds over
+all maximal valued fields. Theorem~\ref{thm:main} gives this extension.
+
+Two other scalar results in characteristic \(p>0\) concern different
+classes of fields. Durhan \cite[Theorem~1.2]{Durhan} proved optimal
+approximation over perfect algebraically maximal fields.
+Anscombe and Kuhlmann \cite[Theorem~3.4]{AnscombeKuhlmann} proved it
+over extremal fields with \([K:K^p]<\infty\).
+To see the scope of Theorem~\ref{thm:main}, take
+\(k=\F_p(u_1,u_2,\ldots)\) with algebraically independent \(u_i\) and
+\(K=k((t))\). Completeness and discreteness imply maximality, since
+a nest either has a smallest ball or has a sequence of bounds tending
+to infinity. The elements \(u_i\) are independent over \(k^p\) and
+remain independent over \(K^p\) by comparison of coefficients.
+Thus \(K\) has infinite residue field and \([K:K^p]=\infty\).
+
+\begin{example}[A common input]\label{ex:common}
+Over \(K=\F_2((t))\), with \(v(t)=1\), consider
+\[
+   P(x,y,z)=\bigl(x^2+t y^2,\ z^2+(t+t^2)y^2\bigr).
+\]
+Each coordinate is onto. Split a Laurent series into its even and odd
+powers of \(t\) and use \(z^2+(t+t^2)y^2=(z+ty)^2+t y^2\) for the second
+coordinate. Yet the sum of the outputs is \((x+z+ty)^2\).
+In fact \((a,d)\) belongs to the image exactly when \(a+d\) is a square.
+Given \(a=x^2+ty^2\) and \(a+d=s^2\), take \(z=x+ty+s\).
+
+The target \((0,t)\) has best precision \(1\), attained at the origin.
+Greater precision would approximate \(t\) by a square to order greater
+than \(1\), which is impossible.
+
+More generally, if \(a+d\) is not a square, let \(r\) be its least odd
+exponent with nonzero coefficient. No square can match this coefficient.
+Write \(s^2\) for the even part of \(a+d\). The image point
+\((a,a+s^2)\) attains precision \(r\), and a better approximation would
+give a square agreeing with \(a+d\) through exponent \(r\).
+\end{example}
+
+
+\newpage
+\subsection*{Proof strategy}
+
+For a nest of balls in the image, every finite list of ball conditions
+holds at a single input. Logical compactness supplies an input for the
+entire nest in an elementary extension \(L\) of \(K\). To bring it back
+to \(K\), we need a projection \(\pi\) that never lowers valuations.
+Already for \(X^p-X\), linearity alone leaves a gap between
+\(\pi(x^p)-\pi(x)\) and \(\pi(x)^p-\pi(x)\).
+
+We construct the projection on a finite-dimensional space containing
+the powers in use. A separated basis controls the linear part of the
+equations for \(\pi\). We first solve the congruences whose bounds lie
+in \(vK\), then correct all equations by a strict contraction, even when
+some basis vectors have values outside \(vK\).
+
+\section{Simultaneous approximation}\label{sec:simultaneous}
+
+We work in the language of fields with the relation \(v(u)\ge v(w)\).
+Write \(K\preccurlyeq L\) for an elementary extension in this language.
+Thus a first-order formula with parameters in \(K\) has the same truth
+value in both fields. Identify \(\Gamma\) with its ordered subgroup in
+\(\Lambda=vL\). Comparisons with \(v(a)\) for \(a\in K^\times\) use parameters from
+\(K\). A value in \(\Lambda\setminus\Gamma\) has no such representative.
+
+\begin{theorem}[Local retraction]\label{thm:retraction}
+Let \(K\) be maximal of characteristic \(p>0\), let
+\(K\preccurlyeq L\), and set \(F(z)=z^p\).
+Suppose \(D,V\) are finite-dimensional \(K\)-subspaces of \(L\) with
+\[
+     K\subseteq D\subseteq V,\qquad F(D)\subseteq V.
+\]
+Then there is a \(K\)-linear map \(\pi\colon V\to K\) such that
+\begin{equation}\label{eq:retraction}
+  \pi(1)=1,\qquad v(\pi z)\ge v(z)\quad(z\in V),\qquad
+  \pi(z^p)=\pi(z)^p\quad(z\in D).
+\end{equation}
+The valuation inequality holds in \(\Lambda\cup\{\infty\}\).
+\end{theorem}
+
+We prove Theorem~\ref{thm:retraction} in Section~\ref{sec:construction}.
+In characteristic zero we use only the first two properties, which
+follow from Lemma~\ref{lem:separated} below. We give the deduction of
+the approximation theorem first to explain the choice of \(D\) and \(V\).
+
+Call a translate of an additive polynomial \emph{affine additive}.
+In positive characteristic its \emph{height} is at most \(h\) if its
+nonconstant terms have the form in \eqref{eq:form} with \(\ell\le h\).
+For affine linear expressions in characteristic zero, use height zero.
+
+\begin{theorem}[Simultaneous realization]\label{thm:realization}
+A valued field \(K\) is maximal if and only if the following holds for
+each finite \(n\ge 1\) and \(h\ge 0\). Let \(\mathcal C\) be any family
+of conditions on the same tuple \(x\in\Kn\), each of the form
+\begin{equation}\label{eq:conditions}
+   v(g(x))\ge\alpha \qquad\text{or}\qquad v(g(x))>\alpha ,
+   \qquad \alpha\in\Gamma\cup\{\infty\},
+\end{equation}
+where \(g\) is an affine additive polynomial over \(K\) of height at most
+\(h\). If every finite subfamily has a solution in \(K\), then
+\(\mathcal C\) has a solution in \(K\).
+\end{theorem}
+
+\begin{proof}
+Assume \(K\) maximal. Replace each finite bound by the value of a
+representative in \(K^\times\). The condition \(v(g(x))\ge\infty\)
+is the equation \(g(x)=0\), and \(v(g(x))>\infty\) is excluded by finite
+satisfiability. Add the conditions, with new constants for \(x\), to the
+elementary diagram of \(K\), namely all sentences true in \(K\) with
+its elements named. Every finite part has a model in \(K\).
+The compactness theorem of first-order logic gives \(K\preccurlyeq L\)
+and a single tuple \(\xi\in L^n\) satisfying all the conditions.
+
+In characteristic \(p>0\) take
+\[
+   V_i=\gen{1,\ \xi_j^{p^\ell}:1\le j\le n,\ 0\le\ell\le i}
+   \quad (i\ge 0),\qquad V_{-1}=K .
+\]
+Here brackets denote linear span. Set \(V=V_h\) and \(D=V_{h-1}\).
+Since \(F\) is additive and \(F(au)=a^p F(u)\), we have
+\(F(D)\subseteq V\). Apply Theorem~\ref{thm:retraction} and set
+\(x_j=\pi(\xi_j)\). Iterating \eqref{eq:retraction} gives
+\[
+    \pi(\xi_j^{p^\ell})=x_j^{p^\ell}\quad(0\le\ell\le h),
+    \qquad
+    g(x)=\pi\bigl(g(\xi)\bigr)
+\]
+for every \(g\) in the family. The valuation inequality therefore
+preserves each bound, including each strict one. In characteristic
+zero the same conclusion follows by projecting
+\(\gen{1,\xi_1,\ldots,\xi_n}\) linearly onto \(K\) as above.
+
+Conversely, the conditions \(v(x-a)\ge\alpha\) for the balls of a nest
+in \(K\) are finitely satisfiable. The assertion for \(n=1\) and \(h=0\)
+gives a common point, proving spherical completeness.
+\end{proof}
+
+\begin{corollary}[Constrained images]\label{cor:constrained}
+Let \(K\) be maximal. Suppose \(X\subseteq\Kn\) is a nonempty solution
+set of a family as in Theorem~\ref{thm:realization}. For any affine
+additive map \(P\colon\Kn\to\Km\), the set \(P(X)\) is spherically
+complete and every \(b\in\Km\) has a best approximation in \(P(X)\).
+\end{corollary}
+
+\begin{proof}
+For each ball \(B_{P(X)}(a,\alpha)\) of a nest, add to the conditions
+defining \(X\) the \(m\) inequalities
+\[
+                v(P_i(x)-a_i)\ge\alpha\qquad(1\le i\le m).
+\]
+The heights still have a common finite bound. Given a finite selection,
+take a preimage in \(X\) of the center of the smallest ball involved.
+It satisfies every selected condition, even if only some coordinates of a
+ball were selected. If no ball occurs, take any point of \(X\).
+Theorem~\ref{thm:realization} supplies one input for the entire nest.
+
+For the second assertion, fix \(b\) and add instead the conditions
+\[
+        \minv(b-P(x))\ge\minv(b-P(u))\qquad(u\in X),
+\]
+each again read coordinatewise on the left. For a nonempty finite list
+of indices \(u\), an index with largest right-hand side satisfies the
+list. Simultaneous realization gives the maximum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take \(X=\Kn\) in Corollary~\ref{cor:constrained}.
+\end{proof}
+
+In particular, coordinate projections are allowed. Auxiliary unknowns
+in equations or ball conditions can be included in the original tuple
+and then projected away, provided the total tuple is finite and the
+heights are bounded.
+
+\subsection*{Why the two conclusions are equivalent}
+
+In a spherically complete ambient space, the two properties of a
+nonempty subset \(Y\) are equivalent. If \(Y\) is spherically complete,
+then for a target \(b\) the balls \(B_Y(a,\minv(b-a))\), \(a\in Y\),
+are nested by the ultrametric inequality. A common point is a best
+approximation. Conversely, for any nest in \(Y\) take the ambient
+balls with the same centers and bounds. Any two meet at a point of
+the smaller relative ball, so they form a nest. Let \(b\) be a common
+ambient point. A best approximation to \(b\) in \(Y\) is at least as
+close to \(b\) as each center, hence lies in every relative ball.
+In our setting the ambient space \(\Km\) is spherically complete by
+the product argument below.
+
+\newpage
+\section{Valuation bounds on finite-dimensional spaces}\label{sec:linear}
+
+Throughout this section \(K\) is maximal. We allow values in an ordered
+abelian group \(\Lambda\) containing \(\Gamma\). This is necessary even
+when the coordinates of a vector lie in \(K\), since the weights will be
+valuations of elements of \(L\).
+
+\begin{lemma}[Balls defined by cuts]\label{lem:cuts}
+Allow balls in \(K\) of the form
+\[
+     B(a,S)=\{x\in K:v(x-a)\in S\},
+\]
+where \(S\) is a final segment of \(\Gamma\cup\{\infty\}\) containing
+\(\infty\). Every nonempty nest of these balls has a common point.
+The same holds on \(K^s\) for the weighted valuation
+\[
+       w_\lambda(x)=\min_{1\le j\le s}\bigl(v(x_j)+\lambda_j\bigr),
+       \qquad \lambda_j\in\Lambda ,
+\]
+using final segments of \(\Lambda\cup\{\infty\}\).
+\end{lemma}
+
+\begin{proof}
+Any point of a ball can serve as its center by the ultrametric inequality.
+If there is a smallest ball, take its center. Otherwise, for each pair
+\(C\subsetneq B\) in the nest choose \(c\in C\) and \(b\in B\setminus C\).
+After recentering both balls at \(c\), the value \(v(c-b)\) belongs to
+the final segment of \(B\) and lies below every value in that of \(C\).
+Hence
+\[
+        C\subseteq\{x\in K:v(x-c)\ge v(c-b)\}\subseteq B.
+\]
+Any two of the intermediate closed balls meet, because their inner
+balls \(C\) are comparable. Intersecting closed balls are nested, so
+spherical completeness gives a point in all the intermediate balls.
+Each original ball contains one of them.
+
+A weighted ball is a product of balls of the first kind. Indeed,
+\(w_\lambda(x-a)\) belongs to a final segment precisely when each
+\(v(x_j-a_j)+\lambda_j\) does. Intersect the resulting coordinate
+nests separately.
+\end{proof}
+
+On a valued \(K\)-vector space let \(w\) denote the valuation, with
+\(w(az)=v(a)+w(z)\) and \(w(z+z')\ge\min\{w(z),w(z')\}\).
+As usual, \(w(z)=\infty\) exactly when \(z=0\).
+A family of nonzero vectors \(b_1,\ldots,b_s\) is \emph{separated}
+(or valuation independent) over \(K\) if
+\begin{equation}\label{eq:sep}
+    w\left(\sum_j a_j b_j\right)=\min_j\{v(a_j)+w(b_j)\}
+                       \qquad(a_j\in K).
+\end{equation}
+We recall the finite-dimensional argument for valuation bases
+\cite{Cubides}, keeping track of a prescribed initial family.
+
+\begin{lemma}\label{lem:separated}
+In a finite-dimensional valued \(K\)-vector space with values in
+\(\Lambda\cup\{\infty\}\), every separated family extends to a
+separated basis.
+\end{lemma}
+
+\begin{proof}
+Let \(W\) be its span and \(z\) a vector outside \(W\). In the
+coordinates of the family, \(W\) is a weighted product as in
+Lemma~\ref{lem:cuts}. For \(u\in W\) consider
+\[
+     C_u=\{u'\in W:w(u'-u)\ge w(z-u)\}.
+\]
+Since \(w(u-u')\ge\min\{w(z-u),w(z-u')\}\), these balls form a nest.
+Take \(u_0\) in their intersection, or \(u_0=0\) if \(W=0\).
+Then \(w(z-u_0)\ge w(z-u)\) for all \(u\in W\).
+For \(a\in K^\times\) and \(u\in W\), cancellation in
+\(a(z-u_0)+u\) beyond the minimum would force the two summands to
+have equal value. Dividing by \(a\) would make \(u_0-u/a\) a better
+approximation to \(z\). Thus adjoining \(z-u_0\) preserves separation.
+Repeat until the family spans.
+\end{proof}
+
+For finite-dimensional \(V\subseteq L\) containing \(1\), extend \(1\) to a
+separated basis. Fix \(1\) and send the other vectors to zero. By
+\eqref{eq:sep} this gives the retraction used in characteristic zero.
+
+\newpage
+\subsection*{A right inverse with prescribed bounds}
+
+Ordinary row rank does not suffice for the next step. Over
+\(\F_p((t))\) the matrix with rows \((1,0)\) and \((1,t)\) is invertible,
+but its inverse has an entry of value \(-1\). With all weights zero,
+subtracting the two rows raises the value. The hypothesis below rules
+out exactly this cancellation.
+
+\begin{lemma}[Weighted right inverse]\label{lem:inverse}
+Let \(A\in K^{r\times s}\), with \(\beta_i,\gamma_j\in\Lambda\).
+Suppose that for all \(u\in K^r\),
+\begin{equation}\label{eq:rows}
+    \min_j\left\{v\left(\sum_{i=1}^r u_i A_{ij}\right)+\gamma_j\right\}
+          =\min_i\{v(u_i)+\beta_i\}.
+\end{equation}
+There exists \(J\in K^{s\times r}\) such that
+\begin{equation}\label{eq:inverse}
+          AJ=I_r,\qquad v(J_{ji})\ge\gamma_j-\beta_i
+          \quad(1\le j\le s,\ 1\le i\le r).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Equip the space of rows \(K^s\) with \(w_\gamma\).
+By \eqref{eq:rows} the rows \(A_i\) are separated and have values
+\(\beta_i\). Extend them to a separated basis by
+Lemma~\ref{lem:separated}. Let \(J_{ji}\) be the coefficient of \(A_i\)
+in the expansion of the \(j\)-th coordinate row \(e_j\) in this basis.
+Expanding \(A_k=\sum_j A_{kj}e_j\) gives
+\(\sum_j A_{kj}J_{ji}=\delta_{ki}\).
+Separation in the expansion of \(e_j\) gives
+\(\gamma_j=w_\gamma(e_j)\le v(J_{ji})+\beta_i\).
+\end{proof}
+
+\subsection*{Separation under Frobenius}
+
+Let \(K\preccurlyeq L\) and \(\operatorname{char} K=p>0\). If the
+coefficients of a combination of \(b_i^p\) were all \(p\)-th powers in
+\(K\), one could simply take a \(p\)-th root and use separation of the
+\(b_i\). For general coefficients it suffices to change basis in their
+finite span over \(K^p\).
+
+\begin{lemma}\label{lem:frobenius}
+If \(b_0,\ldots,b_r\in L\) are separated over \(K\), so are
+\(b_0^p,\ldots,b_r^p\).
+\end{lemma}
+
+\begin{proof}
+Fix \(c_0,\ldots,c_r\in K\), not all zero. The field \(K^p\) is
+spherically complete, since Frobenius identifies the balls of \(K\)
+with those of \(K^p\), multiplying all bounds by \(p\).
+By Lemma~\ref{lem:separated} over \(K^p\), choose a separated
+\(K^p\)-basis \(d_1,\ldots,d_q\) of the span of the \(c_i\) and write
+\(c_i=\sum_k d_k a_{ki}^p\) with \(a_{ki}\in K\).
+In \(K\) we have the identity
+\begin{equation}\label{eq:transfer}
+  v\left(\sum_k d_k z_k^p\right)=\min_k\{v(d_k)+p\,v(z_k)\}
+                       \qquad\text{for all }z_1,\ldots,z_q .
+\end{equation}
+This is first order over \(K\). One can require the value of the sum to
+equal the value of one summand and to be at most the value of every
+summand. This uses only finitely many valuation comparisons. Thus
+\eqref{eq:transfer} holds in \(L\). Substituting
+\(z_k=\sum_i a_{ki}b_i\) and using separation twice gives
+\begin{align*}
+   v\left(\sum_i c_i b_i^p\right)
+     &=\min_k\left\{v(d_k)+p\,v\left(\sum_i a_{ki}b_i\right)\right\}\\
+     &=\min_{k,i}\{v(d_k)+p\,v(a_{ki})+p\,v(b_i)\}\\
+     &=\min_i\{v(c_i)+p\,v(b_i)\}.
+\end{align*}
+The case of zero coefficients is immediate.
+\end{proof}
+
+Elementarity matters here. If \(K=\F_p((t))\) and \(u^p=t\), then
+\(1,u\) in \(K(u)\) are separated by their distinct value cosets
+modulo \(vK\), while \(1,u^p\) are dependent over \(K\).
+
+\newpage
+\section{Construction of the retraction}\label{sec:construction}
+
+The unknowns are the images in \(K\) of the members of a separated
+basis. We first choose these images so that the error in each Frobenius
+equation has value strictly greater than its prescribed row weight.
+
+\begin{proof}[Proof of Theorem~\ref{thm:retraction}]
+Extend \(1\) first to a separated basis of \(D\), then to one of
+\(V\), using Lemma~\ref{lem:separated}. Write these bases as
+\[
+    1,b_1,\ldots,b_r \qquad\text{and}\qquad 1,b_1,\ldots,b_s.
+\]
+If \(r=0\), send every \(b_j\) to zero and fix \(1\). Assume \(r>0\)
+and put \(\gamma_j=v(b_j)\), \(\beta_i=p\gamma_i\) for \(i\le r\).
+Since \(F(D)\subseteq V\), write
+\begin{equation}\label{eq:expansion}
+     b_i^p=c_i+\sum_{j=1}^s A_{ij}b_j
+         \qquad(1\le i\le r),\qquad c_i,A_{ij}\in K.
+\end{equation}
+Let \(E\colon K^s\to K^r\) select the first \(r\) coordinates and write
+\(u\powp\) for the column of \(p\)-th powers of the entries of \(u\).
+For a retraction fixing \(1\), the desired values \(y_j=\pi(b_j)\)
+must satisfy
+\begin{equation}\label{eq:goal}
+      v(y_j)\ge\gamma_j\quad(1\le j\le s),\qquad
+      (Ey)\powp=c+Ay .
+\end{equation}
+
+\smallskip
+\noindent\emph{The linear part.}
+Separation in \eqref{eq:expansion} gives
+\begin{equation}\label{eq:bounds}
+      v(c_i)\ge\beta_i,\qquad v(A_{ij})+\gamma_j\ge\beta_i .
+\end{equation}
+For \(u\in K^r\), set \(\mu=\min_i\{v(u_i)+\beta_i\}\).
+Then \(v(\sum_i u_i c_i)\ge\mu\).
+Lemma~\ref{lem:frobenius} gives separation of
+\(1,b_1^p,\ldots,b_r^p\), so
+\begin{equation}\label{eq:subtract}
+   v\left(\sum_i u_i b_i^p-\sum_i u_i c_i\right)
+        =\min\left\{\mu,v\left(\sum_i u_i c_i\right)\right\}
+        =\mu .
+\end{equation}
+Including \(1\) in the separated family rules out cancellation even
+when the constant term has value exactly \(\mu\). Expanding the
+difference by \eqref{eq:expansion} and using separation of the \(b_j\)
+now yields \eqref{eq:rows}. Choose \(J\) as in Lemma~\ref{lem:inverse}.
+
+\smallskip
+\noindent\emph{The initial congruences.}
+Set \(S=\{j:1\le j\le s,\ \gamma_j\in\Gamma\}\). We seek an initial
+choice \(y^0\in K^s\), zero off \(S\), such that
+\begin{equation}\label{eq:residue}
+ \begin{aligned}
+        v(y_j^0)&\ge\gamma_j &&(j\in S),\\
+   v\left((y_i^0)^p-c_i-\sum_{j\in S} A_{ij}y_j^0\right)
+             &>\beta_i &&(i\in S,\ i\le r).
+ \end{aligned}
+\end{equation}
+For these rows, any omitted nonzero term \(A_{ij}b_j\) has value
+strictly greater than \(\beta_i\). Indeed, equality in
+\eqref{eq:bounds} would imply \(\gamma_j=\beta_i-v(A_{ij})\in\Gamma\).
+Consequently the tuple \((b_j)_{j\in S}\) satisfies
+\eqref{eq:residue} in \(L\). All bounds displayed in
+\eqref{eq:residue} have representatives in \(K^\times\).
+Elementarity gives a solution in \(K\).
+
+For a remaining row \(i\le r\) with \(i\notin S\), we claim that
+\(\beta_i\notin\Gamma\). Otherwise, write \(p\gamma_i=v(a)\) with
+\(a\in K^\times\). The formula \(\exists z\ne 0\ (v(z^p)=v(a))\)
+holds in \(L\), hence in \(K\). Torsion-freeness of \(\Lambda\)
+forces \(v(z)=\gamma_i\) for this base-field solution, a contradiction.
+By \eqref{eq:bounds} each term of \(c_i+\sum_j A_{ij}y_j^0\) has
+value at least \(\beta_i\). Each value lies in
+\(\Gamma\cup\{\infty\}\), so the inequality is strict. Since
+\(y_i^0=0\) in these rows, we have obtained
+\begin{equation}\label{eq:error}
+       e=(Ey^0)\powp-c-Ay^0,\qquad v(e_i)>\beta_i
+                                      \quad(1\le i\le r).
+\end{equation}
+This also covers \(S=\varnothing\). Only bounds in \(\Gamma\) were
+used in the transfer to \(K\).
+
+\newpage
+\noindent\emph{Correction.}
+Reverse the signs of the weights in Lemma~\ref{lem:inverse} and set
+\[
+   w(z)=\min_j\{v(z_j)-\gamma_j\},\qquad
+   w'(d)=\min_i\{v(d_i)-\beta_i\}.
+\]
+By \eqref{eq:inverse}, \(w(Jd)\ge w'(d)\), and \(\beta_i=p\gamma_i\)
+gives \(w'((Ez)\powp)\ge p\,w(z)\). On \(B=\{z\in K^s:w(z)>0\}\) set
+\begin{equation}\label{eq:correction}
+                         Tz=J\bigl(e+(Ez)\powp\bigr).
+\end{equation}
+By \eqref{eq:error}, \(w(Tz)\ge\min\{w'(e),p\,w(z)\}>0\).
+For distinct \(z,z'\in B\), additivity of Frobenius gives
+\begin{equation}\label{eq:contract}
+             w(Tz-Tz')\ge p\,w(z-z')>w(z-z').
+\end{equation}
+
+Strict improvement need not be cofinal. In lexicographic \(\Z^2\),
+\(p^k(0,1)<(1,0)\) for all \(k\). We give the fixed point argument
+\cite[Theorem~2]{Priess}. If \(T\) has no fixed point, put
+\[
+      \rho_z=w(Tz-z),\qquad
+      C_z=\{u\in K^s:w(u-z)\ge\rho_z\}\qquad(z\in B).
+\]
+Each \(\rho_z\) is finite and positive, so \(C_z\subseteq B\).
+For \(u\in C_z\), write \(Tu-u=(Tu-Tz)+(Tz-z)+(z-u)\).
+By \eqref{eq:contract} and the ultrametric inequality,
+\(\rho_u\ge\rho_z\), whence \(C_u\subseteq C_z\).
+In particular \(Tz\in C_z\) and \(\rho_{Tz}>\rho_z\), so
+\(z\notin C_{Tz}\) and \(C_{Tz}\subsetneq C_z\).
+Choose a maximal nest of these balls by Zorn's lemma.
+It has a common point \(u\) by Lemma~\ref{lem:cuts} with weights
+\(-\gamma_j\). Now \(C_{Tu}\subsetneq C_u\), and \(C_u\) is contained
+in every ball of the nest. Adjoining \(C_{Tu}\) contradicts maximality.
+
+Take a fixed point \(z\in B\) and put \(y=y^0+z\). Then
+\(v(y_j)\ge\gamma_j\), and \(AJ=I_r\) gives
+\[
+    (Ey)\powp-c-Ay=e+(Ez)\powp-Az=0 .
+\]
+Define \(\pi\) linearly by \(\pi(1)=1\) and \(\pi(b_j)=y_j\).
+By \eqref{eq:goal} no term in a basis expansion loses value under
+\(\pi\). Separation identifies the least term value with the original
+value, so \(v(\pi x)\ge v(x)\) on \(V\).
+By \eqref{eq:expansion} and \eqref{eq:goal}, \(\pi\) commutes with
+Frobenius on the basis of \(D\), hence on \(D\) by additivity and the
+identity \(F(au)=a^pF(u)\).
+\end{proof}
+
+\subsection*{An alternative lift by a simple zero}
+
+Extend the formula \eqref{eq:correction} to \(L^s\). The field \(K\)
+is henselian by maximality, hence \(L\) is henselian by elementarity.
+Choose \(s_j\in L^\times\) of value \(\gamma_j\) and set \(z_j=s_j u_j\).
+Then \(Tz=z\) becomes
+\[
+     u_j-\sum_{i=1}^r s_j^{-1}J_{ji}s_i^p u_i^p=s_j^{-1}(Je)_j
+                                  \qquad(1\le j\le s).
+\]
+By \eqref{eq:inverse} and \eqref{eq:error} the coefficients are integral
+and the right-hand sides have positive valuation. The residual zero at
+the origin has identity Jacobian. Multivariate Hensel lifting gives
+\(v(u_j)>0\), hence \(v(z_j)>\gamma_j\).
+
+For descent, differences of solutions of \(Tz=z\) are fixed by
+\(x\mapsto J(Ex)\powp\).
+Any \(\F_p\)-independent family of fixed vectors is \(L\)-independent.
+Otherwise normalize a shortest linear relation to have first coefficient
+\(1\), apply the map and subtract. Minimality gives \(a^p=a\) for
+every coefficient \(a\), a contradiction. Thus the fixed space has
+\(\F_p\)-dimension at most \(s\), so \(Tz=z\)
+has at most \(p^s\) solutions in \(L\). The unscaled equations have parameters in
+\(K\), so if \(L\) has \(k\) solutions, elementarity gives \(k\)
+distinct solutions in \(K\). These exhaust the solutions in \(L\),
+including the one just constructed.
+
+\newpage
+\section{Scope of the result}\label{sec:scope}
+
+\subsection*{Arbitrary polynomials}
+
+The second part of Kuhlmann's 1999 question asks about arbitrary
+polynomial images. The whole-field assertion fails already over the
+maximal field \(\F_p((t))\). Following the construction of Azgin,
+Kuhlmann and Pop \cite[Remark~3.2]{Azgin}, take
+\[
+                f(X,Y)=(XY-1)^2+tX^2 .
+\]
+When both summands are nonzero their valuations have opposite parity,
+and they cannot vanish simultaneously. Thus \(f\) has no zero, whereas
+\(f(t^n,t^{-n})=t^{2n+1}\) for every \(n\ge 1\).
+The valuations are unbounded, so zero has no best approximation.
+The relative balls centered at \(t^{2n+1}\) with bounds \(2n+1\) form
+a nest with empty intersection, since their only common point in the
+ambient field is zero.
+
+In the current definition of an \emph{extremal field}
+\cite[Definition~3.1]{Azgin}, one asks for a maximum of \(v(f(x))\)
+for every polynomial \(f\) with the inputs restricted to the valuation
+ring \(\OO_K\). The full classification of fields with this property
+for unrestricted polynomials remains open
+\cite[\S 10]{KuhlmannSurvey}. For affine additive \(f\) over a maximal
+field, Corollary~\ref{cor:constrained} applies directly to
+\(X=\OO_K^n\).
+
+\subsection*{The logical restriction}
+
+Theorem~\ref{thm:realization} requires a fixed finite tuple and a
+uniform bound on the heights of the polynomials. To see what a retraction can lose, let the valuation
+be nontrivial. Compactness gives an elementary extension with an element
+\(\varepsilon\ne 0\) such that \(v(\varepsilon)>\gamma\) for every
+\(\gamma\in\Gamma\). Each finite set of these requirements is realized
+in \(K\). Every valuation-nondecreasing retraction onto \(K\) defined
+at \(\varepsilon\) sends it to zero. Even if its domain contains
+\(\varepsilon^{-1}\), it cannot preserve the equation
+\(\varepsilon\varepsilon^{-1}=1\). Thus neither disequalities nor
+general products of unknowns are covered by this argument.
+Decidability of the full first-order theory of \(\F_p((t))\) in the
+language of rings remains open \cite[Open Problem~8]{KuhlmannSurvey}.
+
+\subsection*{Finite checks}
+
+The accompanying program compares the separated-row criterion with
+the existence of a bounded inverse on a pair of columns for \(67\,543\)
+weighted matrices of size \(2\times 3\). Of these, \(36\,424\) have
+ordinary rank two but fail the criterion. It also checks coupled lifts
+over truncated polynomial rings and counts semilinear fixed vectors
+over \(\F_4\) and \(\F_9\). For Example~\ref{ex:common} it compares
+the predicted best precision with the attainable output pairs modulo
+\(t^N\) for \(1\le N\le 9\) on integral inputs. These computations illustrate specific algebraic
+steps. The proof of Theorem~\ref{thm:main}, including the transfer to
+elementary extensions and the intersection of arbitrary nests, is
+independent of them.
+
+\subsection*{Author contributions and use of AI}
+
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\newpage
+\begin{thebibliography}{10}
+\setlength{\itemsep}{4pt plus 1pt minus 1pt}
+
+\bibitem{AnscombeKuhlmann}
+S.~Anscombe and F.-V.~Kuhlmann,
+\doi{10.1017/jsl.2016.6}{Notes on extremal and tame valued fields},
+\emph{J. Symbolic Logic} \textbf{81} (2016), no.~2, 400--416.
+
+\bibitem{Azgin}
+S.~Azgin, F.-V.~Kuhlmann and F.~Pop,
+\doi{10.1090/S0002-9939-2011-11020-7}{Characterization of extremal valued fields},
+\emph{Proc. Amer. Math. Soc.} \textbf{140} (2012), no.~5, 1535--1547.
+
+\bibitem{Cubides}
+P.~Cubides Kovacsics, F.-V.~Kuhlmann and A.~Rzepka,
+\doi{10.1016/j.jalgebra.2020.02.021}{On valuation independence and defectless extensions of valued fields},
+\emph{J. Algebra} \textbf{555} (2020), 69--95.
+
+\bibitem{DriesKuhlmann}
+L.~van den Dries and F.-V.~Kuhlmann,
+\doi{10.4153/CMB-2002-007-5}{Images of additive polynomials in \(\F_q((t))\) have the optimal approximation property},
+\emph{Canad. Math. Bull.} \textbf{45} (2002), no.~1, 71--79.
+
+\bibitem{Durhan}
+S.~Durhan,
+\doi{10.4171/149-1/10}{Additive polynomials over perfect fields},
+in \emph{Valuation Theory in Interaction}, EMS Ser. Congr. Rep.,
+European Mathematical Society, Z\"urich, 2014, 219--225.
+
+\bibitem{Kaplansky}
+I.~Kaplansky,
+\doi{10.1215/S0012-7094-42-00922-0}{Maximal fields with valuations},
+\emph{Duke Math. J.} \textbf{9} (1942), no.~2, 303--321.
+
+\bibitem{KuhlmannList}
+F.-V.~Kuhlmann,
+\href{https://www.valth.eu/Probl.html}{Open Problem~2},
+\emph{The Valuation Theory Home Page}, 4 February 1999.
+
+\bibitem{KuhlmannPower}
+F.-V.~Kuhlmann,
+\doi{10.2307/2695043}{Elementary properties of power series fields over finite fields},
+\emph{J. Symbolic Logic} \textbf{66} (2001), no.~2, 771--791.
+
+\bibitem{KuhlmannAdd}
+F.-V.~Kuhlmann,
+\doi{10.1017/9781316755747.012}{Additive polynomials and their role in the model theory of valued fields},
+in \emph{Logic in Tehran}, Lecture Notes in Logic, vol.~26,
+Association for Symbolic Logic, 2006, 160--203.
+\href{https://arxiv.org/abs/1003.5683}{arXiv:1003.5683} (2010).
+
+\bibitem{KuhlmannSurvey}
+F.-V.~Kuhlmann,
+\href{https://arxiv.org/abs/2512.06386}{Model theory of tame valued fields and beyond: recent developments and open questions},
+arXiv:2512.06386 (2025).
+
+\bibitem{Priess}
+S.~Priess-Crampe and P.~Ribenboim,
+\doi{10.1007/s11784-014-0157-4}{The approximation to a fixed point},
+\emph{J. Fixed Point Theory Appl.} \textbf{14} (2013), no.~1, 41--53.
+
+\end{thebibliography}
+\end{document}

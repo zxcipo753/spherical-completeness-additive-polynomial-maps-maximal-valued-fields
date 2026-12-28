@@ -1,0 +1,28 @@
+{
+  "title": "Spherical completeness and best approximation for images of multivariable additive polynomial maps over maximal valued fields",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-28",
+  "version": "v1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "For every maximal valued field K, all positive integers n and m, and every additive polynomial map P from K^n to K^m, the image is spherically complete for the minimum coordinate valuation and every target in K^m has a best approximation in the image. The result holds in arbitrary rank and characteristic, including fields of infinite imperfection degree. It answers the additive part of Kuhlmann's Open Problem 2 and the question of van den Dries and Kuhlmann on extending their Laurent series theorem to all maximal valued fields. In positive characteristic, a valuation-nondecreasing linear retraction on a finite-dimensional subspace of an elementary extension preserves the required Frobenius powers. This yields simultaneous realization of finitely satisfiable families of valuation lower bounds for affine additive polynomials of bounded degree in a fixed finite tuple of variables.",
+  "keywords": [
+    "maximal valued fields",
+    "additive polynomials",
+    "spherical completeness",
+    "optimal approximation",
+    "Frobenius"
+  ]
+}

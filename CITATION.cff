@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the accompanying preprint using the preferred citation below."
+title: "Spherical completeness and best approximation for images of multivariable additive polynomial maps over maximal valued fields"
+version: "v1.0.0"
+date-released: "2026-12-28"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+keywords:
+  - maximal valued fields
+  - additive polynomials
+  - spherical completeness
+  - optimal approximation
+  - Frobenius
+preferred-citation:
+  type: unpublished
+  title: "Spherical completeness and best approximation for images of multivariable additive polynomial maps over maximal valued fields"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  month: 12
+  notes: "Preprint dated December 28, 2026."
