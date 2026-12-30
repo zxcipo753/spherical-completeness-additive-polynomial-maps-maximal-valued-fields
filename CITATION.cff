@@ -1,9 +1,10 @@
-cff-version: 1.2.0
+cff-version: "1.2.0"
 type: software
 message: "Please cite the accompanying preprint using the preferred citation below."
 title: "Additive polynomial images over maximal and extremal valued fields"
 repository-code: "https://github.com/zxcipo753/spherical-completeness-additive-polynomial-maps-maximal-valued-fields"
-version: "v2.0.0"
+version: "2.0.1"
+doi: "10.5281/zenodo.25704514"
 date-released: "2026-12-28"
 authors:
   - family-names: Wu
@@ -28,6 +29,7 @@ keywords:
   - Frobenius
 preferred-citation:
   type: unpublished
+  doi: "10.5281/zenodo.25704514"
   title: "Additive polynomial images over maximal and extremal valued fields"
   authors:
     - family-names: Wu

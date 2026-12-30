@@ -1406,21 +1406,28 @@ The proof is independent of these computations.
 
 \subsection*{Formalization}
 
-The Lean~4 companion proves Theorem~\ref{thm:main},
-Example~\ref{ex:common}, Theorems~\ref{thm:retraction} and
-\ref{thm:realization}, Corollary~\ref{cor:constrained} and
-Lemmas~\ref{lem:cuts}--\ref{lem:frobenius}. It constructs a valued
-ultrapower for Theorem~\ref{thm:realization}. Its retraction theorem
-assumes an elementary extension. The weakening to existential
-closedness, the additional observations on simultaneous realization
-and the alternative Hensel lift are outside this formalization.
-The results of Sections~\ref{sec:extremal} and~\ref{sec:scope},
-including Theorems~\ref{thm:extremal}, \ref{thm:slope}
-and~\ref{thm:threshold}, have paper proofs only.
+The Lean~4 archive \texttt{ValuedImages-lean4-e2e-v201.tar.gz}
+contains proofs of all thirteen numbered results and of
+Example~\ref{ex:common}. These results are Theorem~\ref{thm:main},
+Theorems~\ref{thm:retraction} and~\ref{thm:realization},
+Corollary~\ref{cor:constrained}, Lemmas~\ref{lem:cuts}--\ref{lem:frobenius},
+Theorem~\ref{thm:extremal}, Lemma~\ref{lem:bounded},
+Theorem~\ref{thm:slope}, Corollary~\ref{cor:profile} and
+Theorem~\ref{thm:threshold}.
+
+The formal statements use multiplicative valuations.
+Theorem~\ref{thm:retraction} assumes an elementary extension.
+For Lemma~\ref{lem:bounded} and Theorem~\ref{thm:slope} one may take
+the completion as the complete extension in which independence over
+the field of powers is preserved. Henselianity is expressed by
+multivariate simple-root lifting. The unnumbered variants, the
+alternative Hensel argument in Section~\ref{sec:construction},
+the boundary examples and discussion in Section~\ref{sec:scope}
+and the finite checks in \texttt{verify.py} lie outside this coverage.
 
 \subsection*{Author contributions and use of AI}
 
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean~4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
 
 \newpage
 \begin{thebibliography}{10}

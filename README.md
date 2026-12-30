@@ -5,7 +5,9 @@ December 28, 2026; expanded December 30, 2026 · Correspondence to [Qian Peng](m
 
 [Manuscript](main.pdf) · [Manuscript source](main.tex) · [Repository](https://github.com/zxcipo753/spherical-completeness-additive-polynomial-maps-maximal-valued-fields)
 
-The [earlier preprint on Zenodo](https://doi.org/10.5281/zenodo.25705752) appeared under the title *Spherical completeness and best approximation for images of multivariable additive polynomial maps over maximal valued fields*. The present manuscript adds the extremal-field theorem and sharp bounds for strong approximation.
+[Zenodo archive](https://doi.org/10.5281/zenodo.25704514) · [Lean 4 companion](https://github.com/zxcipo753/spherical-completeness-additive-polynomial-maps-maximal-valued-fields/releases/download/v2.0.1/ValuedImages-lean4-e2e-v201.tar.gz)
+
+The [initial paper](https://doi.org/10.5281/zenodo.25704515) treated maximal fields. The [expanded paper](https://doi.org/10.5281/zenodo.25780540) added the extremal-field theorem, the optimal slope and the last failing precision. This release supplies formal proofs of all the numbered results in Section 5 and updates the account of the formalization. The mathematical statements and proofs in the paper are unchanged.
 
 ## Theorem A
 
@@ -23,11 +25,22 @@ The scalar case answers the additive part of [Kuhlmann's Open Problem 2](https:/
 
 ## Reading the paper
 
-Example 1.1 shows why approximating the outputs separately can fail. Sections 2–4 prove simultaneous realization for bounded heights in any fixed finite tuple and construct the required local retraction. Section 5 treats bounded preimages, exact corrections the sharp degree bound and the exact threshold. Section 6 gives examples delimiting the hypotheses.
+Example 1.1 shows why approximating the outputs separately can fail. Sections 2–4 prove simultaneous realization for bounded heights in any fixed finite tuple and construct the required local retraction. Section 5 treats bounded preimages, exact corrections, the sharp degree bound and the exact threshold. Section 6 gives examples delimiting the hypotheses.
 
 ## Lean 4 formalization
 
-The [companion archive](ValuedImages-lean4.tar.xz) contains the formal proofs of Theorem A, Example 1.1, Theorems 2.1 and 2.2, Corollary 2.3 and Lemmas 3.1–3.4. It includes the valued ultrapower construction. The elementary-extension hypothesis is used in the formal statement of Theorem 2.1. The weaker transfer hypothesis, the extra observations on realization, the alternative Hensel proof and the results in Sections 5 and 6, including Theorems B, C and 5.3, are outside this formalization. The original proof inputs, export and recorded checks are unchanged. See the enclosed `SCOPE.md` and `README.md` for the statement map and reproduction instructions.
+The release asset `ValuedImages-lean4-e2e-v201.tar.gz` contains proofs of all thirteen numbered results and Example 1.1. The numbered results are Theorems A, B, C, 2.1, 2.2 and 5.3, Corollaries 2.3 and 5.2, and Lemmas 3.1–3.4 and 5.1. The main declarations for the constrained optimum, degree bound and exact threshold are `ValuedImages.theoremB`, `ValuedImages.polynomial_profile` and `ValuedImages.polynomial_threshold`.
+
+The proofs use multiplicative valuations, with zero for infinite additive precision. Where surjectivity is required, the codomain is the value group with zero adjoined. Theorem 2.1 assumes an elementary extension. Lemma 5.1 and Theorem C take a complete extension preserving independence over the field of powers, for which the separable completion suffices. Theorems C and 5.3 use multivariate simple-root lifting for henselianity. Theorem 5.3 needs no separability assumption. The unnumbered variants, the alternative Hensel argument in Section 4, the boundary discussion in Section 6 and the finite computations are outside the stated Lean coverage.
+
+Extract the archive into an empty directory. Its `SCOPE.md` and `verification.json` refer to the expanded paper used in the recorded builds. The offline checker recognizes both that source and the present revision. From the extracted directory run
+
+```sh
+shasum -a 256 -c SHA256SUMS
+python3 -IB -W error check_scope.py
+```
+
+To compare the paper as well, add `--source /path/to/main.tex` with `verify.py` beside it. The checker also looks for a sibling `upstream` directory by default. It checks the recorded runs and traverses the exported declarations. The archive README explains how to reproduce the kernel checks separately.
 
 ## Reproduce the finite checks
 

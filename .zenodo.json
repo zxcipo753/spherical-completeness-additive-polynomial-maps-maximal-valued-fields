@@ -5,7 +5,7 @@
   "access_right": "open",
   "license": "cc-by-4.0",
   "publication_date": "2026-12-28",
-  "version": "v2.0.0",
+  "version": "2.0.1",
   "language": "eng",
   "creators": [
     {
@@ -19,7 +19,7 @@
       "affiliations": []
     }
   ],
-  "description": "Over every maximal valued field, the image of an additive polynomial map between finite powers of the field is spherically complete for the minimum coordinate valuation and admits a best approximation to every target. In positive characteristic a valuation-nondecreasing linear retraction preserves the required Frobenius powers. Over every extremal valued field, best approximation holds on nonempty sets given by finitely many weak valuation lower bounds on affine additive polynomials, including equations. This removes the finite p-degree restriction from the scalar theorem of Anscombe and Kuhlmann. Over nontrivially valued henselian fields of positive characteristic with separable completion, successive spaces of linear parts determine the optimal slope for correcting an approximate zero of a nonzero additive system. A recursive family attains the sharp uniform bound for prescribed column degree bounds, number of outputs and field p-degree. The last failing precision is eventually affine for every nonzero additive system precisely when the field is inseparably defectless.",
+  "description": "Over every maximal valued field, the image of an additive polynomial map between finite powers of the field is spherically complete for the minimum coordinate valuation and admits a best approximation to every target. In positive characteristic a valuation-nondecreasing linear retraction preserves the required Frobenius powers. Over every extremal valued field, best approximation holds on nonempty sets given by finitely many weak valuation lower bounds on affine additive polynomials, including equations. This removes the finite p-degree restriction from the scalar theorem of Anscombe and Kuhlmann. Over nontrivially valued henselian fields of positive characteristic with separable completion, successive spaces of linear parts determine the optimal slope for correcting an approximate zero of a nonzero additive system. A recursive family attains the sharp uniform bound for prescribed column degree bounds, number of outputs and field p-degree. The last failing precision is eventually affine for every nonzero additive system precisely when the field is inseparably defectless. The Lean 4 companion proves all thirteen numbered results and Example 1.1.",
   "keywords": [
     "maximal valued fields",
     "extremal valued fields",
@@ -31,9 +31,28 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "10.5281/zenodo.25704514",
+      "relation": "isVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25780540",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
       "identifier": "https://github.com/zxcipo753/spherical-completeness-additive-polynomial-maps-maximal-valued-fields",
-      "relation": "isSupplementTo",
-      "scheme": "url"
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": [],
+      "type": "ContactPerson"
     }
   ]
 }
