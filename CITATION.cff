@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 type: software
 message: "Please cite the accompanying preprint using the preferred citation below."
-title: "Spherical completeness and best approximation for images of multivariable additive polynomial maps over maximal valued fields"
-version: "v1.0.1"
+title: "Additive polynomial images over maximal and extremal valued fields"
+repository-code: "https://github.com/zxcipo753/spherical-completeness-additive-polynomial-maps-maximal-valued-fields"
+version: "v2.0.0"
 date-released: "2026-12-28"
 authors:
   - family-names: Wu
@@ -19,13 +20,15 @@ contact:
     orcid: "https://orcid.org/0009-0009-2486-2485"
 keywords:
   - maximal valued fields
+  - extremal valued fields
   - additive polynomials
   - spherical completeness
   - optimal approximation
+  - strong approximation
   - Frobenius
 preferred-citation:
   type: unpublished
-  title: "Spherical completeness and best approximation for images of multivariable additive polynomial maps over maximal valued fields"
+  title: "Additive polynomial images over maximal and extremal valued fields"
   authors:
     - family-names: Wu
       given-names: Peiwei

@@ -6,10 +6,10 @@
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \hypersetup{
-  pdftitle={Spherical completeness and best approximation for images of multivariable additive polynomial maps over maximal valued fields},
+  pdftitle={Additive polynomial images over maximal and extremal valued fields},
   pdfauthor={Peiwei Wu and Qian Peng},
   pdfsubject={Valuation theory},
-  pdfkeywords={maximal valued fields, additive polynomials, spherical completeness, optimal approximation, Frobenius}
+  pdfkeywords={maximal valued fields, extremal valued fields, additive polynomials, spherical completeness, optimal approximation, Frobenius}
 }
 \ifdefined\pdfgentounicode
   \input{glyphtounicode}
@@ -38,30 +38,33 @@
 \displaywidowpenalty=10000
 \raggedbottom
 
-\title{\vspace{-18pt}\LARGE Spherical completeness and best approximation\\
-  for images of multivariable additive polynomial maps\\
-  over maximal valued fields}
-\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}}
-\date{December 28, 2026}
+\title{\vspace{-18pt}\LARGE Additive polynomial images over maximal\\
+  and extremal valued fields}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 28, 2026; expanded December 30, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For every maximal valued field \(K\), all positive integers \(n,m\), and every
-additive polynomial map \(P\colon K^n\to K^m\), the image \(P(K^n)\) is
-spherically complete for the minimum coordinate valuation and every
-\(b\in K^m\) has a best approximation in \(P(K^n)\).
-The valuation may have arbitrary rank, and in characteristic \(p>0\) the
-degree \([K:K^p]\) may be infinite. The scalar case answers the additive
-part of Kuhlmann's Open Problem~2 and the question of van den Dries and
-Kuhlmann on extending their Laurent series theorem to all maximal fields.
-In finitely many variables, any finitely satisfiable
-family of valuation lower bounds on affine additive polynomials of
-bounded degree has a common solution in \(K\). In positive characteristic we construct a
-\(K\)-linear retraction on a finite-dimensional subspace of an elementary
-extension. This retraction never lowers valuations and respects the
-Frobenius powers needed to evaluate the polynomials.
+For every maximal valued field \(K\) and every additive polynomial map
+\(P\colon K^n\to K^m\) with \(n,m\ge1\) finite, the image is spherically
+complete for the minimum coordinate valuation and admits a best
+approximation to every target. This answers the additive part of
+Kuhlmann's Open Problem~2 and a question of van den Dries and Kuhlmann.
+In positive characteristic the proof uses a linear retraction that
+preserves the required Frobenius powers without lowering valuations.
+Over every extremal valued field, best approximation holds on every
+nonempty set defined by finitely many weak valuation lower bounds
+on affine additive polynomials, including equations. This removes the finite \(p\)-degree
+hypothesis in a theorem of Anscombe and Kuhlmann. For a nonzero
+additive system over a nontrivially valued henselian field of
+characteristic \(p>0\) with separable completion, we determine the
+optimal slope in strong approximation. We also give its sharp upper
+bound in terms of the column degrees, the number of equations and
+the \(p\)-degree of the field. The last precision at which correction
+can fail is eventually affine for every such system if and only if
+the field is inseparably defectless.
 \end{abstract}
 
 \section{The approximation problem}\label{sec:intro}
@@ -99,7 +102,6 @@ there is \(x_0\in\Kn\) such that
 There is no restriction on valuation rank, residue field or imperfection degree.
 \end{maintheorem}
 
-\newpage
 An additive polynomial map satisfies \(P(X+Y)=P(X)+P(Y)\) as a
 polynomial identity. Each coordinate splits as the sum of its restrictions
 to the coordinate axes. In characteristic \(p>0\) the resulting maps have
@@ -130,8 +132,9 @@ Theorem~\ref{thm:main} gives the desired maximum.
 For a scalar additive polynomial, the image in \eqref{eq:form} is a sum of
 one-variable images. Each summand is spherically complete, and Kuhlmann
 proved the conclusion for sums satisfying his pseudo-directness
-condition \cite{KuhlmannPower}. The condition controls cancellation
-between summands of the same value. Van den Dries and Kuhlmann
+condition. The condition controls cancellation
+between summands of the same value
+\cite[Lemma~13 and Theorem~15]{KuhlmannPower}. Van den Dries and Kuhlmann
 \cite[Theorem~1]{DriesKuhlmann} used local compactness to prove optimal
 approximation for every scalar additive polynomial over \(\F_q((t))\).
 Immediately after their theorem they asked whether the same holds over
@@ -141,7 +144,11 @@ Two other scalar results in characteristic \(p>0\) concern different
 classes of fields. Durhan \cite[Theorem~1.2]{Durhan} proved optimal
 approximation over perfect algebraically maximal fields.
 Anscombe and Kuhlmann \cite[Theorem~3.4]{AnscombeKuhlmann} proved it
-over extremal fields with \([K:K^p]<\infty\).
+over extremal fields with \([K:K^p]<\infty\). Here \(K\) is
+\emph{extremal} if \(v(f)\) attains a maximum on \(\OO_K^n\) for every
+polynomial \(f\) over \(K\) in any finite number of variables
+\cite[Definition~3.1]{Azgin}. The difficulty is that the inputs in
+the approximation problem range over the whole field.
 To see the scope of Theorem~\ref{thm:main}, take
 \(k=\F_p(u_1,u_2,\ldots)\) with algebraically independent \(u_i\) and
 \(K=k((t))\). Completeness and discreteness imply maximality, since
@@ -149,6 +156,15 @@ a nest either has a smallest ball or has a sequence of bounds tending
 to infinity. The elements \(u_i\) are independent over \(k^p\) and
 remain independent over \(K^p\) by comparison of coefficients.
 Thus \(K\) has infinite residue field and \([K:K^p]=\infty\).
+
+Our second result, Theorem~\ref{thm:extremal}, gives optimal approximation
+over every extremal field. It answers the question about infinite
+\(p\)-degree following Theorem~1.9 in the authors' manuscript
+\cite[pp.~4--5]{AnscombeKuhlmann}. We also give an imperfect
+non-extremal example answering the question after their Corollary~1.11.
+The two field hypotheses
+play different roles. Spherical completeness of all images would
+already force maximality by taking the identity map.
 
 \begin{example}[A common input]\label{ex:common}
 Over \(K=\F_2((t))\), with \(v(t)=1\), consider
@@ -173,12 +189,11 @@ give a square agreeing with \(a+d\) through exponent \(r\).
 \end{example}
 
 
-\newpage
 \subsection*{Proof strategy}
 
 For a nest of balls in the image, every finite list of ball conditions
-holds at a single input. Logical compactness supplies an input for the
-entire nest in an elementary extension \(L\) of \(K\). To bring it back
+holds at a single input. An ultrapower supplies an input for the
+entire nest in an extension \(L\) of \(K\). To bring it back
 to \(K\), we need a projection \(\pi\) that never lowers valuations.
 Already for \(X^p-X\), linearity alone leaves a gap between
 \(\pi(x^p)-\pi(x)\) and \(\pi(x)^p-\pi(x)\).
@@ -188,6 +203,20 @@ the powers in use. A separated basis controls the linear part of the
 equations for \(\pi\). We first solve the congruences whose bounds lie
 in \(vK\), then correct all equations by a strict contraction, even when
 some basis vectors have values outside \(vK\).
+
+For extremal fields we use a different argument. A change of variables
+makes the sum of the leading monomials injective. We bound cancellation
+in this sum even when the degrees differ. At the other end of the
+calculation we split equations with zero linear part into equations of
+smaller degree. This lets us correct an approximate solution while
+retaining its precision at the target. Theorem~\ref{thm:slope} measures
+the exact cost of this correction. Each round of splitting can cost
+a factor of \(p\) in precision, but only the rounds needed to recover
+all the independent linear parts count towards the slope. Finally,
+to determine the exact threshold in Theorem~\ref{thm:threshold}, we
+use changes of variables twice in opposite ways. To bound inputs
+we lower the highest degrees. To describe the image near zero we
+raise the lowest degrees.
 
 \section{Simultaneous approximation}\label{sec:simultaneous}
 
@@ -214,6 +243,10 @@ The valuation inequality holds in \(\Lambda\cup\{\infty\}\).
 \end{theorem}
 
 We prove Theorem~\ref{thm:retraction} in Section~\ref{sec:construction}.
+In fact we need only that \(K\) be existentially closed in \(L\) as a
+valued field. This means that any finite system of polynomial equations
+and valuation comparisons, strict or weak, over \(K\) solvable in \(L\)
+is solvable in \(K\). We use this observation also for Lemma~\ref{lem:frobenius}.
 In characteristic zero we use only the first two properties, which
 follow from Lemma~\ref{lem:separated} below. We give the deduction of
 the approximation theorem first to explain the choice of \(D\) and \(V\).
@@ -237,14 +270,26 @@ where \(g\) is an affine additive polynomial over \(K\) of height at most
 \end{theorem}
 
 \begin{proof}
-Assume \(K\) maximal. Replace each finite bound by the value of a
-representative in \(K^\times\). The condition \(v(g(x))\ge\infty\)
-is the equation \(g(x)=0\), and \(v(g(x))>\infty\) is excluded by finite
-satisfiability. Add the conditions, with new constants for \(x\), to the
-elementary diagram of \(K\), namely all sentences true in \(K\) with
-its elements named. Every finite part has a model in \(K\).
-The compactness theorem of first-order logic gives \(K\preccurlyeq L\)
-and a single tuple \(\xi\in L^n\) satisfying all the conditions.
+Assume \(K\) maximal. Index a family of solutions \(x_t\) by the finite
+subsets \(t\) of \(\mathcal C\), choosing \(x_t\) to solve \(t\).
+The tails \(\{t:t\supseteq t_0\}\) have the finite intersection property.
+Choose an ultrafilter \(\mathcal U\) containing them, and take the
+field \(L\) of \(K\)-valued families modulo equality on a member of
+\(\mathcal U\). A nonzero class has an inverse by inverting on its
+nonzero coordinates. On nonzero classes use the valuation
+\[
+          v([a_t])=[v(a_t)]\in\Gamma^{\,I}/\mathcal U,
+          \qquad I=\{t\subseteq\mathcal C:t\text{ finite}\},
+\]
+ignoring the exceptional zero coordinates. The order is given by
+comparison on a member of \(\mathcal U\). The ultrafilter makes it
+total, and the valuation laws hold coordinatewise. Embed \(K\) by
+constant families. Any finite system as above true of classes holds
+on a common member of \(\mathcal U\), hence at some index in \(K\).
+This proves the required existential closedness. In particular,
+\(\xi=[x_t]\) satisfies the family, reading a bound in \(\Gamma\) via
+a representative in \(K^\times\). A weak bound at \(\infty\) means
+equality to zero, and a strict one is impossible.
 
 In characteristic \(p>0\) take
 \[
@@ -253,8 +298,9 @@ In characteristic \(p>0\) take
 \]
 Here brackets denote linear span. Set \(V=V_h\) and \(D=V_{h-1}\).
 Since \(F\) is additive and \(F(au)=a^p F(u)\), we have
-\(F(D)\subseteq V\). Apply Theorem~\ref{thm:retraction} and set
-\(x_j=\pi(\xi_j)\). Iterating \eqref{eq:retraction} gives
+\(F(D)\subseteq V\). Apply the existential-closure form of
+Theorem~\ref{thm:retraction} proved in Section~\ref{sec:construction}
+and set \(x_j=\pi(\xi_j)\). Iterating \eqref{eq:retraction} gives
 \[
     \pi(\xi_j^{p^\ell})=x_j^{p^\ell}\quad(0\le\ell\le h),
     \qquad
@@ -269,6 +315,14 @@ Conversely, the conditions \(v(x-a)\ge\alpha\) for the balls of a nest
 in \(K\) are finitely satisfiable. The assertion for \(n=1\) and \(h=0\)
 gives a common point, proving spherical completeness.
 \end{proof}
+
+The same proof allows \(v(g(x))\in S\) for any final segment
+\(S\subseteq\Gamma\cup\{\infty\}\), and finite disjunctions of such
+conditions. Indeed, for each \(g\) the inequality
+\(v(g(x))\ge v(g(x_t))\) holds on a member of \(\mathcal U\).
+For one disjunction, intersect these finitely many members with the
+tail on which the disjunction holds. This avoids interpreting a cut
+of \(\Gamma\) in a larger group.
 
 \begin{corollary}[Constrained images]\label{cor:constrained}
 Let \(K\) be maximal. Suppose \(X\subseteq\Kn\) is a nonempty solution
@@ -289,13 +343,9 @@ It satisfies every selected condition, even if only some coordinates of a
 ball were selected. If no ball occurs, take any point of \(X\).
 Theorem~\ref{thm:realization} supplies one input for the entire nest.
 
-For the second assertion, fix \(b\) and add instead the conditions
-\[
-        \minv(b-P(x))\ge\minv(b-P(u))\qquad(u\in X),
-\]
-each again read coordinatewise on the left. For a nonempty finite list
-of indices \(u\), an index with largest right-hand side satisfies the
-list. Simultaneous realization gives the maximum.
+For any target \(b\), the relative balls with centers \(a\in P(X)\)
+and bounds \(\minv(b-a)\) are nested by the ultrametric inequality.
+A common point is a best approximation.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -309,11 +359,9 @@ heights are bounded.
 
 \subsection*{Why the two conclusions are equivalent}
 
-In a spherically complete ambient space, the two properties of a
-nonempty subset \(Y\) are equivalent. If \(Y\) is spherically complete,
-then for a target \(b\) the balls \(B_Y(a,\minv(b-a))\), \(a\in Y\),
-are nested by the ultrametric inequality. A common point is a best
-approximation. Conversely, for any nest in \(Y\) take the ambient
+The last argument works for any nonempty spherically complete subset
+\(Y\). Conversely, suppose the ambient space is spherically complete
+and \(Y\) has optimal approximation. For any nest in \(Y\) take the ambient
 balls with the same centers and bounds. Any two meet at a point of
 the smaller relative ball, so they form a nest. Let \(b\) be a common
 ambient point. A best approximation to \(b\) in \(Y\) is at least as
@@ -321,7 +369,6 @@ close to \(b\) as each center, hence lies in every relative ball.
 In our setting the ambient space \(\Km\) is spherically complete by
 the product argument below.
 
-\newpage
 \section{Valuation bounds on finite-dimensional spaces}\label{sec:linear}
 
 Throughout this section \(K\) is maximal. We allow values in an ordered
@@ -341,7 +388,7 @@ The same holds on \(K^s\) for the weighted valuation
        w_\lambda(x)=\min_{1\le j\le s}\bigl(v(x_j)+\lambda_j\bigr),
        \qquad \lambda_j\in\Lambda ,
 \]
-using final segments of \(\Lambda\cup\{\infty\}\).
+using final segments of \(\Lambda\cup\{\infty\}\) containing \(\infty\).
 \end{lemma}
 
 \begin{proof}
@@ -404,7 +451,6 @@ For finite-dimensional \(V\subseteq L\) containing \(1\), extend \(1\) to a
 separated basis. Fix \(1\) and send the other vectors to zero. By
 \eqref{eq:sep} this gives the retraction used in characteristic zero.
 
-\newpage
 \subsection*{A right inverse with prescribed bounds}
 
 Ordinary row rank does not suffice for the next step. Over
@@ -464,9 +510,9 @@ In \(K\) we have the identity
   v\left(\sum_k d_k z_k^p\right)=\min_k\{v(d_k)+p\,v(z_k)\}
                        \qquad\text{for all }z_1,\ldots,z_q .
 \end{equation}
-This is first order over \(K\). One can require the value of the sum to
-equal the value of one summand and to be at most the value of every
-summand. This uses only finitely many valuation comparisons. Thus
+If this failed in \(L\), the sum would have value strictly greater than
+that of some specified summand. This single strict comparison would
+have a solution in \(K\), contradicting separation. Thus
 \eqref{eq:transfer} holds in \(L\). Substituting
 \(z_k=\sum_i a_{ki}b_i\) and using separation twice gives
 \begin{align*}
@@ -478,11 +524,10 @@ summand. This uses only finitely many valuation comparisons. Thus
 The case of zero coefficients is immediate.
 \end{proof}
 
-Elementarity matters here. If \(K=\F_p((t))\) and \(u^p=t\), then
+Some transfer hypothesis matters here. If \(K=\F_p((t))\) and \(u^p=t\), then
 \(1,u\) in \(K(u)\) are separated by their distinct value cosets
 modulo \(vK\), while \(1,u^p\) are dependent over \(K\).
 
-\newpage
 \section{Construction of the retraction}\label{sec:construction}
 
 The unknowns are the images in \(K\) of the members of a separated
@@ -548,7 +593,7 @@ strictly greater than \(\beta_i\). Indeed, equality in
 Consequently the tuple \((b_j)_{j\in S}\) satisfies
 \eqref{eq:residue} in \(L\). All bounds displayed in
 \eqref{eq:residue} have representatives in \(K^\times\).
-Elementarity gives a solution in \(K\).
+Existential closedness gives a simultaneous solution in \(K\).
 
 For a remaining row \(i\le r\) with \(i\notin S\), we claim that
 \(\beta_i\notin\Gamma\). Otherwise, write \(p\gamma_i=v(a)\) with
@@ -566,9 +611,8 @@ value at least \(\beta_i\). Each value lies in
 This also covers \(S=\varnothing\). Only bounds in \(\Gamma\) were
 used in the transfer to \(K\).
 
-\newpage
 \noindent\emph{Correction.}
-Reverse the signs of the weights in Lemma~\ref{lem:inverse} and set
+On columns use the negative of the row weights. Put
 \[
    w(z)=\min_j\{v(z_j)-\gamma_j\},\qquad
    w'(d)=\min_i\{v(d_i)-\beta_i\}.
@@ -618,7 +662,8 @@ identity \(F(au)=a^pF(u)\).
 
 \subsection*{An alternative lift by a simple zero}
 
-Extend the formula \eqref{eq:correction} to \(L^s\). The field \(K\)
+For the original elementary extension hypothesis there is a second
+proof of the correction step. Extend \eqref{eq:correction} to \(L^s\). The field \(K\)
 is henselian by maximality, hence \(L\) is henselian by elementarity.
 Choose \(s_j\in L^\times\) of value \(\gamma_j\) and set \(z_j=s_j u_j\).
 Then \(Tz=z\) becomes
@@ -628,7 +673,7 @@ Then \(Tz=z\) becomes
 \]
 By \eqref{eq:inverse} and \eqref{eq:error} the coefficients are integral
 and the right-hand sides have positive valuation. The residual zero at
-the origin has identity Jacobian. Multivariate Hensel lifting gives
+the origin has identity Jacobian. Multivariate Hensel lifting \cite{Hensel} gives
 \(v(u_j)>0\), hence \(v(z_j)>\gamma_j\).
 
 For descent, differences of solutions of \(Tz=z\) are fixed by
@@ -636,15 +681,652 @@ For descent, differences of solutions of \(Tz=z\) are fixed by
 Any \(\F_p\)-independent family of fixed vectors is \(L\)-independent.
 Otherwise normalize a shortest linear relation to have first coefficient
 \(1\), apply the map and subtract. Minimality gives \(a^p=a\) for
-every coefficient \(a\), a contradiction. Thus the fixed space has
-\(\F_p\)-dimension at most \(s\), so \(Tz=z\)
-has at most \(p^s\) solutions in \(L\). The unscaled equations have parameters in
+every coefficient \(a\), a contradiction. All fixed vectors belong to
+the image of \(J\), of dimension \(r\) over \(L\). Thus \(Tz=z\)
+has at most \(p^r\) solutions in \(L\). The unscaled equations have parameters in
 \(K\), so if \(L\) has \(k\) solutions, elementarity gives \(k\)
 distinct solutions in \(K\). These exhaust the solutions in \(L\),
 including the one just constructed.
 
-\newpage
-\section{Scope of the result}\label{sec:scope}
+\section{Best approximation over extremal fields}\label{sec:extremal}
+
+\begin{maintheorem}\label{thm:extremal}
+Let \(K\) be an extremal valued field and \(n,m\ge1\) finite.
+Let \(X\subseteq K^n\) be nonempty and defined by finitely many
+conditions \(v(g(x))\ge\alpha\), with \(g\) affine additive and
+\(\alpha\in\Gamma\cup\{\infty\}\). For every affine additive map
+\(P\colon K^n\to K^m\) and every \(b\in K^m\), the function
+\(\minv(b-P(x))\) attains a maximum on \(X\).
+\end{maintheorem}
+
+Taking no conditions gives the whole-field assertion. Even for a scalar
+output this requires a passage from the valuation ring to the field.
+Van den Dries and Kuhlmann \cite[Lemmas~3--5]{DriesKuhlmann} first
+reduce the leading terms and then equalize their degrees.
+Anscombe and Kuhlmann \cite[Proposition~3.3 and Theorem~3.4]{AnscombeKuhlmann}
+use a basis of \(K\) over a field of powers in the latter step.
+We keep the different degrees. Only the coefficients of the map
+have to be expanded in a basis. Lemma~\ref{lem:bounded} will allow
+us to bound the inputs for the relevant outputs. We then penalize
+errors in the constraints and correct the remaining errors using
+Theorem~\ref{thm:slope}. For this last step we need only the upper
+bound in \eqref{eq:repair}.
+
+Write \(\nu=\minv\) on any finite power. A set of vectors is
+\emph{bounded} if \(\nu\) is bounded below on it. A box is a product
+of finitely many sets \(a\OO_K\), \(a\in K^\times\).
+We may suppose the valuation nontrivial. In characteristic zero the
+arguments below use only linear maps, with all exponents equal to \(1\).
+
+\subsection*{From bounded outputs to bounded inputs}
+
+The following estimate is the only one we need for extracting
+coefficients. In characteristic \(p>0\), if \(d_1,\ldots,d_l\in K\)
+are linearly independent over \(K^p\), there is \(C\in\Gamma\) such that
+\begin{equation}\label{eq:extract}
+          v\left(\sum_k d_k z_k^p\right)\le p\,\nu(z)+C .
+\end{equation}
+For \(z\ne0\), divide the entries by one of least value. With this
+entry fixed at \(1\), the resulting polynomial has no zero on the
+integral box. By extremality its value has a finite maximum there.
+Take the largest of these finitely many maxima and scale back.
+This proof uses only extremality for affine additive polynomials.
+
+In fact \eqref{eq:extract} for all such tuples is equivalent to
+separability of the completion \(\widehat K\) over \(K\). This means
+that every such tuple stays independent over \(\widehat K^p\).
+A nontrivial relation in the completion, normalized to have one
+coefficient \(1\) and the others integral, contradicts
+\eqref{eq:extract} by approximation. Conversely, take a shortest
+tuple for which the estimate fails. A single coefficient always
+satisfies the estimate. Normalize as above. With one fixed entry
+equal to \(1\) the sums have arbitrarily high value. Choose
+such vectors with sums of value at least \(\lambda\), indexed by
+\(\lambda\in\Gamma_{\ge0}\). Their differences have that coordinate
+zero, so the estimate for the shorter tuple shows that the vectors
+form a Cauchy net. Their limit gives a relation in the completion.
+Compare \cite[Remark~3.5.4(a)]{GGM}.
+
+\begin{lemma}\label{lem:bounded}
+Over any valued field \(K\) with separable completion, for every
+additive polynomial map \(R\colon K^n\to K^m\), each bounded subset
+of \(R(K^n)\) is contained in the image of a box.
+\end{lemma}
+
+\begin{proof}
+Write \(R=\sum_i R_i(X_i)\) with leading terms \(a_i X_i^{q_i}\)
+in its nonzero columns, where \(a_i\in K^m\) and each \(q_i\) is a
+power of \(p\) in positive characteristic. Discard zero columns.
+We first adapt the reduction of \cite[Lemma~3]{DriesKuhlmann}.
+If \(\sum_i a_i c_i^{q_i}=0\) with some \(c_i\ne0\), choose \(j\)
+of largest \(q_j\) in the support. For \(i\ne j\) in that support make
+the simultaneous substitutions
+\[
+      X_i\longmapsto X_i+c_i(X_j/c_j)^{q_j/q_i},
+      \qquad X_j\longmapsto X_j .
+\]
+This triangular automorphism lowers the degree of column \(j\) and
+leaves the other columns unchanged. The sum of the degrees decreases.
+At the end the principal part \(H(x)=\sum_i a_i x_i^{q_i}\) is injective
+on \(K\)-points, since it is additive with trivial kernel. Undoing the
+changes and inserting zeros takes bounded sets to bounded sets.
+If no columns remain there is nothing to prove.
+
+We claim that for some \(D\in\Gamma\),
+\begin{equation}\label{eq:mixed}
+          \nu(H(x))\le \mu(x)+D,\qquad
+          \mu(x)=\min_i q_i v(x_i).
+\end{equation}
+Induct on \(\sum_i q_i\). If every \(q_i>1\), choose a \(K^p\)-basis
+\((d_k)\) of the span of all entries of the \(a_i\). Write
+\[
+          H_j(x)=\sum_k d_k H_{jk}'(x)^p .
+\]
+The map \(H'=(H'_{jk})_{j,k}\) has exponents \(q_i/p\) and trivial
+kernel. By \eqref{eq:extract} we have \(\nu(H(x))\le p\,\nu(H'(x))+C\),
+so induction gives \eqref{eq:mixed}.
+
+Otherwise the columns with \(q_i=1\) are linearly independent.
+An invertible linear change of output coordinates alters the value
+by at most a constant, by applying the matrix and its inverse.
+In these coordinates write
+\[
+            H(u,z)=(u+B(z),A(z)),
+\]
+where \(u\) comprises the linear variables. With no \(z\) the claim
+follows at once. Otherwise \(A\) is injective, since a vector in
+its kernel could be paired with \(u=-B(z)\). Put
+\(\mu_z=\min_{q_i>1}q_i v(x_i)\) and \(\eta=\nu(H(u,z))\) in these
+coordinates. By induction \(\eta\le\nu(A(z))\le\mu_z+D_1\).
+Also \(\nu(B(z))\ge\mu_z-D_2\) by the coefficient bounds, with
+\(D_1,D_2\ge0\). Thus \(\nu(u)\ge\eta-D_1-D_2\), as required.
+
+For each lower term \(aX_i^q\), \(q<q_i\), choose \(\theta\) sufficiently
+negative that whenever \(v(x_i)<\theta\),
+\(\nu(a)+qv(x_i)>D+q_i v(x_i)\). For \(v(x_i)\ge\theta\) its value
+is at least \(\nu(a)+q\theta\). Hence for \(\mu(x)\) below a fixed
+threshold all lower terms have value greater than \(\mu(x)+D\).
+Then \(\nu(R(x))=\nu(H(x))\le\mu(x)+D\). A lower bound on \(\nu(R(x))\)
+therefore bounds \(\mu(x)\) below, and hence bounds the inputs.
+\end{proof}
+
+Conversely, when \eqref{eq:extract} fails, the map
+\(z\mapsto\sum_k d_k z_k^p\) is injective but the preimage of
+\(\OO_K\) is unbounded. Indeed, multiply a normalized vector of
+sufficiently high output value by a scalar of any prescribed negative
+value. Thus separability is necessary for the lemma to hold for all maps.
+
+In particular, for a scalar additive polynomial it suffices to assume
+that all affine additive polynomials attain maximal value on integral
+boxes. Indeed, for a target \(b\ne0\) only outputs of value at least
+\(v(b)\) can improve on the origin. Apply Lemma~\ref{lem:bounded}
+and rescale the resulting box. The target zero is attained.
+
+\subsection*{Several outputs over an extremal field}
+
+We first explain why an affine additive tuple admits a maximum of
+\(\nu\) on every box. By \cite[Theorem~1.1]{AnscombeKuhlmann},
+\(K\) is henselian and defectless, and \(\Gamma\) is a \(\Z\)-group
+or divisible. In the first case let \(\epsilon\) be the least positive
+value and \(v(t)=\epsilon\). For \(m\) outputs use
+\[
+            N(Y)=\sum_{j=1}^m t^{j-1}Y_j^m .
+\]
+For \(y\ne0\) the least term value is unique and lies between
+\(m\nu(y)\) and \(m\nu(y)+(m-1)\epsilon\). Thus increasing \(\nu(y)\)
+strictly increases \(v(N(y))\). If the residue field is not
+algebraically closed, lift the homogenization of a monic polynomial
+of degree \(d\) without a residue-field root. The resulting binary
+form has value \(d\min\{v(y_1),v(y_2)\}\), by scaling and reduction.
+Iterate it on pairs, padding with zeros to a power of two. In both
+cases scalar extremality suffices.
+
+In the remaining case the value group is divisible and the residue
+field algebraically closed. Defectlessness gives that \(K\) is
+algebraically closed. A maximal immediate extension is algebraically
+closed as well, since any algebraic extension of it would be immediate.
+By Robinson's model completeness theorem \cite{Robinson}, \(K\) is
+elementary in this maximal field. For affine additive maps, which are
+all we need, Corollary~\ref{cor:constrained} now gives even
+Theorem~\ref{thm:extremal} by transfer. Indeed, for a fixed finite list
+of conditions the existence of an optimizer is first order.
+
+It follows that an affine additive tuple admits a maximum of \(\nu\)
+also on a product of a box and unrestricted coordinates. Fix a baseline
+input of finite precision, since infinite precision settles the question.
+Among inputs at least as good, the contribution of the unrestricted
+coordinates is bounded, by subtracting the bounded contribution of
+the other coordinates and the constant. Apply Lemma~\ref{lem:bounded}
+to the unrestricted part alone. All these outputs already occur
+on a box.
+
+\subsection*{The optimal slope for correcting equations}
+
+We need to replace an approximate solution of a consistent affine
+additive system by an exact one. Translating by a known solution
+reduces the problem to \(Q(x)=0\) for an additive
+map \(Q\). A correction of precision \(\gamma\) is a vector \(h\)
+with \(\nu(h)\ge\gamma\) and \(Q(h)=Q(x)\), so that \(x-h\) is a zero.
+For integral inputs, after clearing denominators, Moret-Bailly's
+extension of Greenberg's theorem \cite[Theorem~1.2]{MB} gives a
+sufficient precision \(N\gamma+C\) for some \(N\). Qualitatively,
+openness onto the image also follows from Gabber, Gille and
+Moret-Bailly \cite[Theorem~1.2(2)]{GGM}, by viewing the homomorphism
+onto its algebraic image as a torsor under its kernel. We determine
+the least slope, allowing inputs in the whole field.
+
+Suppose \({\rm char}\,K=p>0\). A row \(X^p+aY^p\) with
+\(a\notin K^p\) has zero linear part, yet over \(K\) it imposes
+both \(X=0\) and \(Y=0\). To uncover all such linear conditions,
+start with the \(K\)-span \(W_0\) of the rows of \(Q\). Write
+\(\partial f\) for the linear part of \(f\). Fix a basis
+\(\mathcal D\) of \(K\) over \(K^p\). For any additive row \(g\)
+define its sections \(\sigma_d g\) by the finite expansion
+\begin{equation}\label{eq:split}
+       g-\partial g=\sum_{d\in\mathcal D}d\,(\sigma_d g)^p .
+\end{equation}
+At step \(j\) put
+\[
+       Z_j=\ker(\partial|_{W_j}),\qquad
+       W_{j+1}=W_j+\gen{\sigma_d g:g\in Z_j,\ d\in\mathcal D}.
+\]
+It suffices to split a basis of \(Z_j\). Indeed, the sections of a
+linear combination are linear combinations of the sections, as one
+sees by expanding each scalar multiple of \(d\) in \(\mathcal D\).
+The same argument in both directions permits any basis of the finite
+coefficient span in each splitting. All the spaces \(W_j\) have the
+same common zeros in \(K^n\), by independence over \(K^p\).
+
+Let \(h_i\) be the largest exponent index of \(X_i\) in \(Q\), so
+the highest power is \(X_i^{p^{h_i}}\). Set \(h_i=0\) for a missing
+variable. All rows lie in the span of the \(X_i^{p^k}\) with
+\(0\le k\le h_i\). Its subspace of rows with zero linear part has
+dimension \(H=\sum_i h_i\). Each strict enlargement at step \(j\)
+requires \(Z_j\ne Z_{j-1}\), with \(Z_{-1}=0\). Thus the spaces
+stabilize at \(W=W_l\) for some \(l\le H\). Put
+\begin{equation}\label{eq:depth}
+       e=\min\{j:\partial W_j=\partial W\}.
+\end{equation}
+If \(Q\ne0\), then \(\partial W\ne0\). Otherwise \(W=Z_l\), so
+every row in \(W\) is a linear combination of \(p\)-th powers of
+rows in \(W\). Iteration makes every exponent divisible by arbitrarily
+high powers of \(p\), which is impossible.
+
+The distinction between \(e\) and the stabilization index matters.
+For \(Q=(X^p-X,X^{p^2})\) the first splitting adds \(X^p\) to the
+row space, but \(e=0\). The first row already has nonzero derivative.
+
+\begin{maintheorem}\label{thm:slope}
+Let \(K\) be a nontrivially valued henselian field of characteristic
+\(p>0\) with separable completion. For each nonzero additive polynomial
+map \(Q\colon K^n\to K^m\) there is \(C\in\Gamma_{\ge0}\) such that
+for all \(\gamma\in\Gamma_{\ge0}\) and \(x\in K^n\),
+\begin{equation}\label{eq:repair}
+    \nu(Q(x))\ge p^e\gamma+C
+       \quad\Longrightarrow\quad
+    \exists\, h\in K^n\ \bigl(Q(h)=Q(x),\ \nu(h)\ge\gamma\bigr).
+\end{equation}
+For every sufficiently large \(\gamma\) there is
+\(x\in\OO_K^n\) with \(\nu(Q(x))\ge p^e\gamma-C\) admitting no such
+correction. Thus \(p^e\) is the least integer slope even on integral
+inputs, and \(e\) is independent of the choices made in splitting.
+\end{maintheorem}
+
+\begin{proof}
+For a space \(U\) of rows, write \(\nu(U(x))\) for the minimum of the
+values on a fixed basis. A change of basis costs at most a constant,
+by the bounds on the matrix and its inverse. For \(0\le j\le l\)
+there are constants \(C_j\ge0\) such that for all \(\lambda\ge0\),
+\begin{equation}\label{eq:propagate}
+    \nu(Q(x))\ge p^j\lambda+C_j
+       \quad\Longrightarrow\quad \nu(W_j(x))\ge\lambda .
+\end{equation}
+Indeed, take a subset of the original rows as a basis at step zero.
+At step \(j\), a bound \(p\lambda+B_j\) on \(\nu(W_j(x))\) suffices
+for the bound \(\lambda\) on \(\nu(W_{j+1}(x))\). Choose \(B_j\ge0\)
+to cover expressing the chosen rows of \(Z_j\) in the basis and
+applying \eqref{eq:extract} to each splitting. We may use a subset
+of the enlarged list as the next basis. This gives
+\(C_{j+1}=C_j+p^j B_j\).
+
+Choose rows \(S\) in \(W_e\) whose linear parts form a basis of
+\(\partial W\), and use them together with the chosen basis of
+\(Z_l\) as a basis of \(W\), adjusting \(C_l\) if necessary.
+At stabilization every basis row of \(Z_l\) is a linear combination
+of \(p\)-th powers of rows in \(W\). Hence if \(S(y)=0\) and
+\(r=\nu(W(y))\) is finite, we have \(r\ge pr-B\) for some fixed
+\(B\ge0\). In particular
+\[
+            S(y)=0,\quad \nu(W(y))>B\quad\Longrightarrow\quad Q(y)=0 .
+\]
+This is why the later steps after \(e\) cost only a constant.
+
+Let \(J\) be a right inverse of the linear part of \(S\).
+Choose \(a\in K^\times\) of value \(\gamma+c\), where \(c\ge0\) is
+fixed sufficiently large. For all integral \(u\),
+\(\nu(aJu)\ge\gamma\) and \(\nu(W(aJu))>B\), and the map
+\(U\mapsto a^{-1}S(aJU)\) has integral coefficients and identity
+linear part. Indeed, its nonlinear terms acquire positive powers of
+\(a\). By \eqref{eq:propagate} at \(e\) with
+\(\lambda=\gamma+D\) for fixed \(D\) large enough, and at \(l\)
+with fixed \(\lambda>B\), the hypothesis of \eqref{eq:repair} with
+sufficiently large \(C\) gives
+\(\nu(S(x))>v(a)\) and \(\nu(W(x))>B\). Multivariate Hensel
+lifting at zero \cite{Hensel} gives an integral \(u\) with
+\(S(aJu)=S(x)\). Apply the preceding implication to \(y=x-aJu\)
+and take \(h=aJu\).
+
+For sharpness put \(W_{-1}=0\). Choose \(u_0\in K^n\) annihilated
+by \(\partial W_{e-1}\) and \(f\in W\) with
+\(\partial f(u_0)\ne0\). We construct a polynomial vector
+\[
+         x(T)=u_0 T+\sum_{1\le i<e}u_i T^{p^i}
+         \quad\text{such that}\quad
+         Q(x(T))\equiv0\pmod {T^{p^e}}.
+\]
+For \(e=0\) the congruence is automatic. For \(e>0\) the linear
+coefficient vanishes on \(W_{e-1}\). Inductively choose \(u_i\)
+to kill the coefficient of \(T^{p^i}\) for all rows in
+\(W_{e-1-i}\). Before adding \(u_i T^{p^i}\), this coefficient
+already vanishes on \(Z_{e-1-i}\). Indeed, \eqref{eq:split} expresses
+each basis row there using \(p\)-th powers of rows in \(W_{e-i}\),
+whose coefficient at \(T^{p^{i-1}}\) has been killed. The coefficient
+functional therefore factors through the linear parts. Its negative
+is evaluation at some vector \(u_i\), by linear algebra. This choice
+does not affect earlier coefficients. Additivity leaves only powers
+of \(p\), which proves the congruence.
+
+For \(v(t)=\gamma-D'\), with \(D'>0\) fixed and \(\gamma\) large,
+\(x(t)\) is integral and the congruence gives
+\(\nu(Q(x(t)))\ge p^e\gamma-C\) after increasing \(C\). Yet
+\[
+         v(f(x(t)))=\gamma-D'+v(\partial f(u_0)).
+\]
+Every \(h\) with \(\nu(h)\ge\gamma\) satisfies \(v(f(h))\ge\gamma-B'\)
+for a fixed coefficient bound \(B'\). Choose \(D'>B'+v(\partial f(u_0))\).
+Equality \(Q(h)=Q(x(t))\) would imply \(f(h)=f(x(t))\) by equality
+of the kernels, a contradiction. Taking \(\gamma\) larger than any
+fixed error bounds excludes every smaller integer slope.
+\end{proof}
+
+If separability of the completion fails, the normalized
+vectors preceding Lemma~\ref{lem:bounded} have arbitrarily high output
+value for an injective map and admit no correction of positive precision.
+
+\subsection*{Imposing the equations}
+
+Return to an extremal field. For every additive \(Q\) and
+\(\gamma\ge0\) there is a threshold \(\delta\) such that
+\(\nu(Q(x))\ge\delta\) guarantees a correction of precision \(\gamma\).
+Use Theorem~\ref{thm:slope} in positive characteristic. In
+characteristic zero take a linear right inverse on the image.
+For the zero map take \(h=0\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:extremal}]
+For each finite bound write \(g(x)=a y\), where \(v(a)=\alpha\)
+and \(y\in\OO_K\) is a new variable. Keep equations for infinite
+bounds. On the resulting product of free and integral coordinates,
+write the constraints as \(Q(z)=c\) and the error as \(b-P(z)\),
+absorbing constants so that both maps are additive.
+If there are no constraints the box argument above suffices.
+
+Take a feasible \(z_0\). We may suppose \(\rho=\nu(b-P(z_0))<\infty\).
+If feasible precisions are unbounded, the tuple
+\((b-P(z),Q(z)-c)\) has unbounded precision on the product, so its
+maximum is infinite. Otherwise take an upper bound \(M\in\Gamma\)
+on feasible precisions. Choose \(\gamma\ge0\) so large that
+\(\nu(h)\ge\gamma\) implies \(\nu(P(h))>M\).
+Take the corresponding \(\delta\) for \(Q\) and maximize
+\[
+               \nu\bigl(b-P(z),\,s(Q(z)-c)\bigr),
+               \qquad v(s)=\rho-\delta ,
+\]
+on the product, using the box argument. Its maximum is at least
+\(\rho\), so at a maximizer \(z\) we have
+\(\nu(Q(z-z_0))\ge\delta\). The correction gives \(h\) with
+\(\nu(h)\ge\gamma\) and \(Q(h)=Q(z-z_0)\). Now \(z-h\) is feasible,
+including in its integral coordinates. Its error differs from that
+at \(z\) by a vector of value greater than \(M\). Its precision is
+therefore at least that of every feasible competitor.
+\end{proof}
+
+Arbitrarily many exact affine additive equations in the same variables
+are allowed, since a finite subfamily generates their ideal. If
+\(\Gamma\) has a least positive element \(\epsilon\), a strict lower bound at a finite
+\(\alpha\) is a weak one at \(\alpha+\epsilon\).
+
+\subsection*{The sharp bound for prescribed degrees}
+
+There are two limits on the growth of \(W_j\). A row gives at most
+\([K:K^p]\) sections, and each section lowers the available heights
+by one. The combined bound is sharp.
+
+\begin{corollary}\label{cor:profile}
+Fix \(K\) as in Theorem~\ref{thm:slope}, positive integers \(n,m\),
+and nonnegative integer height bounds \(h_1,\ldots,h_n\).
+Among nonzero additive polynomial maps \(K^n\to K^m\) of degree
+at most \(p^{h_i}\) in each \(X_i\), the maximum of the optimal
+exponent \(e\) defined in \eqref{eq:depth} is
+\begin{equation}\label{eq:profile}
+        E=\sum_{j\ge0}\min\{n_j,mD^j\},\qquad
+        n_j=\#\{i:h_i>j\},\qquad D=[K:K^p].
+\end{equation}
+Here \(D^0=1\), also for infinite \(D\).
+\end{corollary}
+
+\begin{proof}
+Each strict step uses a new independent row in \(Z_l\), so
+\(e\le\dim Z_l\). For an upper bound allow sections of all rows,
+even ones with nonzero linear part. The span of all iterated sections
+of the original rows, including the rows themselves, contains \(W\)
+by the linear combination rule above. Let \(k\) be the first index
+with \(n_k\le mD^k\). Sections of length less than \(k\) span a
+space of dimension at most \(\sum_{j<k}mD^j\). Longer sections use
+only monomials \(X_i^{p^s}\) with \(s\le h_i-k\). Project away
+the linear terms. This projection fixes \(Z_l\), and the longer
+sections now contribute at most \(\sum_i\max\{h_i-k,0\}\)
+dimensions. The sum of the two bounds is \eqref{eq:profile}.
+
+For equality we construct maps by induction on \(\sum h_i\).
+When \(m\le n\), we arrange in addition that all linear parts are
+independent if \(E=0\), and that the first vanishes and the others
+are independent if \(E>0\). Put \(r=n_0\), ordering the variables
+with positive bounds first. If \(r\le m\) and \(r>0\), use
+\[
+       X_r^{q_r},\qquad X_i^{q_i}-X_{i+1}\quad(1\le i<r),
+       \qquad q_i=p^{h_i}.
+\]
+Fill the remaining rows with distinct unused variables, then zeros
+if needed. The first \(r\) input coordinates are determined by the
+output. On \(x_1=t,\ x_{i+1}=x_i^{q_i}\) for \(i<r\), with the other
+coordinates zero and \(v(t)>0\), the output value is
+\((\prod_{i\le r}q_i)v(t)\). A correction cannot have value above
+\(v(t)\), so \(e=\sum_i h_i=E\). For \(r=0\) use a linear map of
+full possible rank.
+
+Now let \(r>m\). Use \(t=\min(r,mD)\) rows on the first \(r\)
+variables with bounds \(h_i-1\). The induction hypothesis gives
+a map \(R\) with exponent \(E-m\), by \eqref{eq:profile}. Partition
+its rows into \(m\) nonempty blocks of size at most \(D\), keeping
+the first row first. Denote the rows by \(R_{ia}\), where \(i\)
+indexes blocks and \(a\) runs from \(1\) to the block size.
+Using distinct basis elements \(d_a\in\mathcal D\) within each
+block, form
+\[
+     T_i=\sum_a d_a R_{ia}^p,\qquad
+     Q_i=T_i-R_{i+1,1}\quad(i<m),\qquad Q_m=T_m .
+\]
+These rows obey the original bounds. Their linear parts have exactly
+one dependence, the vanishing of the last one.
+
+The links \(R_{i+1,1}\) force the blocks to split in reverse order.
+In detail, for \(0\le j\le m\), \(W_j(Q)\) is spanned by all
+\(Q_i\) and the rows of the last \(j\) blocks of \(R\).
+Indeed, for \(j<m\) one can replace \(Q_i\) for \(i\ge m-j\) by
+\(T_i\) in this list. All remaining rows have independent linear
+parts, since their linear parts come, up to sign, from distinct
+rows of \(R\) other than \(R_{11}\). Thus \(Z_j(Q)\) is spanned by
+these \(T_i\). Splitting them gives precisely the last \(j+1\)
+blocks, proving the assertion by induction.
+
+Consequently for \(a\ge0\),
+\[
+       W_{m+a}(Q)=W_a(R)+\gen{T_1,\ldots,T_m}.
+\]
+Indeed, the \(T_i\) have zero linear part and all their sections
+already lie in \(W_0(R)\). Thus if \(e(R)>0\), the full space of
+linear parts first occurs at \(m+e(R)\). If \(e(R)=0\), the linear
+parts of \(R\) are independent and that of \(R_{11}\) is still
+missing at step \(m-1\). In either case \(e(Q)=E\). Move the last
+row to the first position for the auxiliary assertion.
+\end{proof}
+
+For a common bound \(h\), the maximum is \(h\min(n,m)\) over a
+perfect field. At infinite \(p\)-degree and \(h\ge1\) it is
+\(\min(n,m)+(h-1)n\). For an intermediate example, take
+\(K=\F_2((t))\), \(n=4\), \(m=1\), \(h=2\). Here \(D=2\), so
+\(E=1+2=3\). The construction gives
+\[
+      Q=(X_3^2+tX_4^2)^2+t(X_1^2+tX_2^2-X_3)^2 .
+\]
+Successive splitting shows that the kernel is zero, and
+\(Q(s,0,s^2,0)=s^8\) exhibits the sharp slope \(8\).
+
+\subsection*{When the threshold is attained}
+
+For a nonzero additive map \(Q\), consider the precisions at which
+one can still fail to find a correction of value strictly above
+\(\gamma\). Put
+\[
+   T_Q(\gamma)=\{\nu(Q(x)):x\in K^n,\quad
+      Q(x)\notin Q(\{h\in K^n:\nu(h)>\gamma\})\}.
+\]
+The strict inequality here allows a statement about a last failing
+value even when the group is dense.
+
+\begin{theorem}\label{thm:threshold}
+Let \(K\) be a nontrivially valued henselian field of characteristic
+\(p>0\). The following are equivalent.
+\begin{enumerate}
+\item[(i)] Every finite purely inseparable extension of \(K\) is defectless.
+\item[(ii)] For every nonzero additive polynomial map \(Q\) between finite
+powers of \(K\), there is \(\kappa\in\Gamma\) such that, for all
+sufficiently large \(\gamma\in\Gamma\),
+\begin{equation}\label{eq:threshold}
+                  \max T_Q(\gamma)=p^e\gamma+\kappa ,
+\end{equation}
+where \(e\) is given by \eqref{eq:depth}.
+\end{enumerate}
+\end{theorem}
+
+The field condition already has a characterization by best approximation
+for sums of pure \(p\)-th powers \cite[Theorem~1.3]{KuhlmannDefect}.
+To treat arbitrary systems we shall use the reduction of
+Lemma~\ref{lem:bounded} at the opposite end of the degree range.
+We raise the \emph{lowest} degrees by changes of variables that
+preserve the values of small inputs.
+
+\begin{proof}
+We recall why (i) is equivalent to the existence of a separated
+basis in every finite-dimensional \(K^p\)-subspace of \(K\).
+For a finite extension with unique valuation extension, a valuation
+basis exists precisely when the degree equals the product of the
+value group index and the residue degree \cite{Cubides}. Indeed,
+products of value coset representatives and lifts of a residue
+basis are separated. Conversely, grouping a separated family by
+value cosets and normalizing within each coset bounds each group
+by the residue degree. A subspace of a space with a finite separated
+basis inherits such a basis. For a nonzero vector \(a\) in the
+subspace, choose a coordinate \(j\) realizing its value in that basis.
+Projection \(y\mapsto(y_j/a_j)a\) never lowers values, so its
+kernel splits off orthogonally. Now use induction on dimension.
+
+Under (i), adjoining finitely many elements of \(K\) to \(K^q\)
+for any power \(q\) of \(p\) gives a defectless extension, by the
+isomorphism \(K\simeq K^q\) with values scaled by \(q\). Conversely,
+the basis property for \(K^p\) iterates to \(K^q\). Expand finitely
+many elements in a separated basis over \(K^p\), then expand the
+finitely many coefficients in a separated basis over \(K^{p^2}\),
+and continue. Products of successive basis vectors are separated
+by successive minima. Pass to subspaces as above. Taking \(q\)-th
+powers embeds any finite purely inseparable extension of \(K\)
+into \(K\) for large enough \(q\), proving (i).
+
+Assume (i). The basis property gives \eqref{eq:extract} by change
+of basis, so Theorem~\ref{thm:slope} applies. We first remove the
+small kernel without changing the best precision of a correction.
+Take \(S\) as in that proof, with \(r\) rows. Choose \(r\) columns
+of \(\partial S\) with nonzero determinant of least value, and let
+\(\iota\colon K^r\to K^n\) insert these coordinates. Replacing \(S\)
+by \((\partial S\,\iota)^{-1}S\) makes its linear part integral by
+Cramer's rule and gives \(\partial S\,\iota=I_r\).
+
+For each sufficiently small \(x\) there exists \(y\) with
+\(\nu(y)\ge\nu(x)\) and \(S(\iota y)=S(x)\). For \(x\ne0\) take
+\(v(a)=\nu(x)\) and solve
+\(a^{-1}S(a\iota u)=a^{-1}S(x)\) by Hensel lifting. The right side
+is integral and the left reduces to the identity. Then \(y=au\)
+works, and for \(x=0\) use zero. The implication following
+\eqref{eq:propagate} gives \(Q(\iota y)=Q(x)\). Conversely
+\(R=Q\circ\iota\) is injective on a sufficiently small ball,
+since equality of \(Q\)-values implies equality of \(S\)-values and
+\(\nu(S(\iota y))=\nu(y)\) there. By \eqref{eq:repair} every
+sufficiently small output in the image has such a representation.
+For these outputs the unique small \(y\) gives the greatest possible
+value of a preimage, since any better preimage could be projected
+in the same way.
+
+Write \(a_i X_i^{q_i}\) for the lowest term of each column of \(R\).
+No column is zero. If \(\sum_i a_i c_i^{q_i}=0\) nontrivially,
+choose \(j\) of largest \(q_j\) on the support and, among these,
+of least \(v(c_j)\). Use the substitution in the proof of
+Lemma~\ref{lem:bounded}. This time it raises the lowest degree of
+column \(j\). Both the substitution and its inverse preserve \(\nu\)
+on sufficiently small balls. Their linear coefficients are integral
+and all higher terms there have value greater than the input value.
+No lowest degree can exceed \(p^e\), even after any finite number of
+these changes. Otherwise on that coordinate axis, at input value
+\(\lambda\) sufficiently large, \eqref{eq:repair} would give a
+preimage of value at least \(\lambda+\epsilon\) for fixed
+\(\epsilon>0\), contradicting the preceding paragraph.
+Thus the process stops with injective lowest part
+\(H(y)=\sum_i a_i y_i^{q_i}\).
+For sufficiently small nonzero \(y\) the transformed map has value
+\(\nu(H(y))\), since \eqref{eq:mixed} bounds this above by
+\(\min_i q_i v(y_i)+D\) and all higher terms have strictly larger value.
+
+We can also separate the terms of \(H\) isometrically on a small
+ball. Among the remaining columns take one of least degree \(q\)
+and then of least coefficient value. Write its coefficient as \(a\).
+The \(K^q\)-span of the remaining coefficient vectors, including
+\(a\), has a separated basis by the basis property applied to their
+entries and then to a subspace of a product. Project onto \(K^q a\)
+as above. Subtract the projection \(a b_i^q\) from each other
+coefficient \(a_i\). This is realized by subtracting
+\(b_i y_i^{q_i/q}\) from the pivot variable for each such \(i\).
+When \(q_i=q\) we have \(v(b_i)\ge0\), so these changes are again
+isometries near zero. The remaining terms all lie in the kernel of
+the projection, since \(K^{q_i}\subseteq K^q\). Repeat within it.
+Injectivity excludes a zero column throughout. In the resulting
+coordinates the output value is exactly
+\[
+                  \min_i\{\lambda_i+q_i v(y_i)\}
+\]
+near zero, for fixed coefficient values \(\lambda_i\).
+
+For large \(\gamma\) the greatest failing value is therefore
+\(\max_i(\lambda_i+q_i\gamma)\). Indeed, a small representative of
+value at most \(\gamma\) has some coordinate of value at most
+\(\gamma\), and the corresponding axis realizes each candidate.
+Outputs outside the fixed small ball have bounded value and cannot
+intervene. The maximum is eventually affine with slope \(\max_i q_i\).
+For any fixed \(\epsilon>0\), Theorem~\ref{thm:slope} gives
+\[
+       p^e\gamma-C\le\max T_Q(\gamma)<p^e(\gamma+\epsilon)+C .
+\]
+Since \(\gamma\) can exceed any fixed element of \(\Gamma\), the
+slope is \(p^e\).
+
+Finally suppose (i) fails. Take a \(K^p\)-subspace of least finite
+dimension lacking a separated basis. Write it as \(U+K^p b\) with
+\(U\) of codimension one and separated basis \(a_i\). There is no
+best approximation to \(b\) in \(U\), by the adjoining argument in
+Lemma~\ref{lem:separated}. Rescale each \(a_i\) over \(K^p\) to have
+\(v(a_i)\le v(b)\). The injective map
+\[
+                Q(z,y)=b y^p-\sum_i a_i z_i^p
+\]
+has no greatest output value on \(\nu(z,y)=0\). When \(v(y)>0\),
+separation bounds the value by \(v(b)\). When \(v(y)=0\), divide
+by \(y^p\). All approximations improving on \(v(b)\) occur this way,
+since separation forces their coefficients to be integral.
+By homogeneity the same failure holds on every sphere of value
+\(\gamma\), and scaling up to this sphere can only improve the value
+from any input of value at most \(\gamma\). By injectivity this
+excludes a maximum of \(T_Q(\gamma)\), proving the converse.
+\end{proof}
+
+\section{Scope of the results}\label{sec:scope}
+
+\subsection*{An imperfect non-extremal field}
+
+Take \(K=\F_p((s))((t))\) with the composite valuation, first the
+\(t\)-order and then the \(s\)-order of the leading coefficient.
+It is maximal. Indeed, in a nest without a singleton, unbounded first
+components of the radii give a common point by \(t\)-adic completeness.
+Otherwise the first components have a maximum \(N\). Among the balls
+at \(N\) the coefficients below \(N\) agree and the possible
+coefficients at \(N\) form a nest of balls in \(\F_p((s))\). Choose
+a common coefficient there. Higher coefficients are unrestricted.
+This suffices since every ball with smaller first component contains
+these balls.
+
+The element \(t\) is not a \(p\)-th power. The group
+\(\Z\oplus_{\rm lex}\Z\) is neither divisible nor a \(\Z\)-group,
+since its quotient by the subgroup generated by the least positive
+element is \(\Z\). Hence \(K\) is not extremal
+\cite[Theorem~1.1]{AnscombeKuhlmann}, whereas Theorem~\ref{thm:main}
+gives optimal approximation for every additive polynomial image.
 
 \subsection*{Arbitrary polynomials}
 
@@ -663,29 +1345,54 @@ The relative balls centered at \(t^{2n+1}\) with bounds \(2n+1\) form
 a nest with empty intersection, since their only common point in the
 ambient field is zero.
 
-In the current definition of an \emph{extremal field}
-\cite[Definition~3.1]{Azgin}, one asks for a maximum of \(v(f(x))\)
-for every polynomial \(f\) with the inputs restricted to the valuation
-ring \(\OO_K\). The full classification of fields with this property
-for unrestricted polynomials remains open
-\cite[\S 10]{KuhlmannSurvey}. For affine additive \(f\) over a maximal
-field, Corollary~\ref{cor:constrained} applies directly to
-\(X=\OO_K^n\).
+For affine additive \(f\) over a maximal field,
+Corollary~\ref{cor:constrained} applies also to \(X=\OO_K^n\).
+The classification problem for extremal fields concerns all polynomials
+on \(\OO_K^n\) \cite[\S 10]{KuhlmannSurvey}.
 
-\subsection*{The logical restriction}
+\subsection*{Variables and degrees}
 
-Theorem~\ref{thm:realization} requires a fixed finite tuple and a
-uniform bound on the heights of the polynomials. To see what a retraction can lose, let the valuation
-be nontrivial. Compactness gives an elementary extension with an element
+One variable allows a stronger conclusion in Theorem~\ref{thm:realization}.
+Over a maximal field take arbitrary polynomials, even of unbounded
+degree, and choose \((x_t)\) and \(\mathcal U\) as in its proof.
+There is \(x\in K\) such that for each \(c\in K\),
+\(v(x-c)\ge v(x_t-c)\) on a member of \(\mathcal U\). Indeed, take
+a best approximation to \([x_t]\) from \(K\) by the nest argument
+of Lemma~\ref{lem:separated}. In a valued algebraic closure choose,
+for each root \(r\), a best approximation \(c\in K\) to \(r\) in
+the same way. Then
+\[
+          v(y-r)=\min\{v(y-c),v(c-r)\}\qquad(y\in K),
+\]
+since strict improvement would contradict the choice of \(c\).
+Factor any nonconstant polynomial and intersect the finitely many
+ultrafilter sets for its roots. Its value at \(x\) is at least
+its value at \(x_t\) on this intersection. This proves the assertion.
+
+In contrast, even height one does not suffice for a countably
+infinite tuple. Put \(k=\F_p(u)\), with \(u\) transcendental, and
+work in the maximal field \(k((t))\). The equations
+\[
+              x_i=u+x_{i+1}^p\qquad(i=0,1,\ldots)
+\]
+are finitely solvable by backward substitution, even with integral
+inputs. An infinite solution would give, on taking constant
+coefficients, \(a_i=u+a_{i+1}^p\) in \(k\). Thus
+\(a_0-a_0^p-u=(a_j-a_j^p-u)^{p^j}\) for every \(j\).
+The intersection of all \(k^{p^j}\) is \(\F_p\), as every pole order
+would be divisible by every \(p^j\). But \(a_0-a_0^p\) cannot have a
+simple pole at infinity.
+
+Finally, let the valuation be nontrivial. An ultrapower contains an element
 \(\varepsilon\ne 0\) such that \(v(\varepsilon)>\gamma\) for every
-\(\gamma\in\Gamma\). Each finite set of these requirements is realized
-in \(K\). Every valuation-nondecreasing retraction onto \(K\) defined
+\(\gamma\in\Gamma\), by choosing representatives of increasing value
+along the tails of \(\Gamma\). Every valuation-nondecreasing retraction onto \(K\) defined
 at \(\varepsilon\) sends it to zero. Even if its domain contains
 \(\varepsilon^{-1}\), it cannot preserve the equation
 \(\varepsilon\varepsilon^{-1}=1\). Thus neither disequalities nor
 general products of unknowns are covered by this argument.
-Decidability of the full first-order theory of \(\F_p((t))\) in the
-language of rings remains open \cite[Open Problem~8]{KuhlmannSurvey}.
+The realization theorem gives no decision procedure for the full
+first-order theory of \(\F_p((t))\) \cite[Open Problem~8]{KuhlmannSurvey}.
 
 \subsection*{Finite checks}
 
@@ -699,8 +1406,17 @@ The proof is independent of these computations.
 
 \subsection*{Formalization}
 
-The Lean~4 companion proves all numbered results and Example~\ref{ex:common}.
-It uses a valued ultrapower to prove Theorem~\ref{thm:realization}.
+The Lean~4 companion proves Theorem~\ref{thm:main},
+Example~\ref{ex:common}, Theorems~\ref{thm:retraction} and
+\ref{thm:realization}, Corollary~\ref{cor:constrained} and
+Lemmas~\ref{lem:cuts}--\ref{lem:frobenius}. It constructs a valued
+ultrapower for Theorem~\ref{thm:realization}. Its retraction theorem
+assumes an elementary extension. The weakening to existential
+closedness, the additional observations on simultaneous realization
+and the alternative Hensel lift are outside this formalization.
+The results of Sections~\ref{sec:extremal} and~\ref{sec:scope},
+including Theorems~\ref{thm:extremal}, \ref{thm:slope}
+and~\ref{thm:threshold}, have paper proofs only.
 
 \subsection*{Author contributions and use of AI}
 
@@ -714,6 +1430,7 @@ Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical 
 S.~Anscombe and F.-V.~Kuhlmann,
 \doi{10.1017/jsl.2016.6}{Notes on extremal and tame valued fields},
 \emph{J. Symbolic Logic} \textbf{81} (2016), no.~2, 400--416.
+\href{https://arxiv.org/abs/1407.3759}{Authors' manuscript}.
 
 \bibitem{Azgin}
 S.~Azgin, F.-V.~Kuhlmann and F.~Pop,
@@ -736,6 +1453,11 @@ S.~Durhan,
 in \emph{Valuation Theory in Interaction}, EMS Ser. Congr. Rep.,
 European Mathematical Society, Z\"urich, 2014, 219--225.
 
+\bibitem{GGM}
+O.~Gabber, P.~Gille and L.~Moret-Bailly,
+\doi{10.14231/AG-2014-025}{Fibr\'es principaux sur les corps valu\'es hens\'eliens},
+\emph{Algebr. Geom.} \textbf{1} (2014), no.~5, 573--612.
+
 \bibitem{Kaplansky}
 I.~Kaplansky,
 \doi{10.1215/S0012-7094-42-00922-0}{Maximal fields with valuations},
@@ -756,17 +1478,38 @@ F.-V.~Kuhlmann,
 \doi{10.1017/9781316755747.012}{Additive polynomials and their role in the model theory of valued fields},
 in \emph{Logic in Tehran}, Lecture Notes in Logic, vol.~26,
 Association for Symbolic Logic, 2006, 160--203.
-\href{https://arxiv.org/abs/1003.5683}{arXiv:1003.5683} (2010).
+
+\bibitem{KuhlmannDefect}
+F.-V.~Kuhlmann,
+\doi{10.1215/ijm/1318598666}{A classification of Artin--Schreier defect
+extensions and characterizations of defectless fields},
+\emph{Illinois J. Math.} \textbf{54} (2010), no.~2, 397--448.
+\href{https://www.fvkuhlmann.de/CIASECDCOR.pdf}{Corrected text}.
+
+\bibitem{Hensel}
+F.-V.~Kuhlmann,
+\doi{10.1080/00927871003789157}{Maps on ultrametric spaces, Hensel's lemma,
+and differential equations over valued fields},
+\emph{Comm. Algebra} \textbf{39} (2011), no.~5, 1730--1776.
 
 \bibitem{KuhlmannSurvey}
 F.-V.~Kuhlmann,
 \href{https://arxiv.org/abs/2512.06386}{Model theory of tame valued fields and beyond: recent developments and open questions},
 arXiv:2512.06386 (2025).
 
+\bibitem{MB}
+L.~Moret-Bailly,
+\doi{10.1007/s00229-011-0510-5}{An extension of Greenberg's theorem to general valuation rings},
+\emph{Manuscripta Math.} \textbf{139} (2012), nos.~1--2, 153--166.
+
 \bibitem{Priess}
 S.~Priess-Crampe and P.~Ribenboim,
 \doi{10.1007/s11784-014-0157-4}{The approximation to a fixed point},
 \emph{J. Fixed Point Theory Appl.} \textbf{14} (2013), no.~1, 41--53.
+
+\bibitem{Robinson}
+A.~Robinson, \emph{Complete Theories},
+North-Holland, Amsterdam, 1956.
 
 \end{thebibliography}
 \end{document}

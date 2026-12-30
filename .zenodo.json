@@ -1,9 +1,11 @@
 {
-  "title": "Spherical completeness and best approximation for images of multivariable additive polynomial maps over maximal valued fields",
+  "title": "Additive polynomial images over maximal and extremal valued fields",
   "upload_type": "publication",
   "publication_type": "preprint",
+  "access_right": "open",
+  "license": "cc-by-4.0",
   "publication_date": "2026-12-28",
-  "version": "v1.0.1",
+  "version": "v2.0.0",
   "language": "eng",
   "creators": [
     {
@@ -17,12 +19,21 @@
       "affiliations": []
     }
   ],
-  "description": "For every maximal valued field K, all positive integers n and m, and every additive polynomial map P from K^n to K^m, the image is spherically complete for the minimum coordinate valuation and every target in K^m has a best approximation in the image. The result holds in arbitrary rank and characteristic, including fields of infinite imperfection degree. It answers the additive part of Kuhlmann's Open Problem 2 and the question of van den Dries and Kuhlmann on extending their Laurent series theorem to all maximal valued fields. In positive characteristic, a valuation-nondecreasing linear retraction on a finite-dimensional subspace of an elementary extension preserves the required Frobenius powers. This yields simultaneous realization of finitely satisfiable families of valuation lower bounds for affine additive polynomials of bounded degree in a fixed finite tuple of variables. The accompanying Lean 4 formalization covers all numbered results and Example 1.1.",
+  "description": "Over every maximal valued field, the image of an additive polynomial map between finite powers of the field is spherically complete for the minimum coordinate valuation and admits a best approximation to every target. In positive characteristic a valuation-nondecreasing linear retraction preserves the required Frobenius powers. Over every extremal valued field, best approximation holds on nonempty sets given by finitely many weak valuation lower bounds on affine additive polynomials, including equations. This removes the finite p-degree restriction from the scalar theorem of Anscombe and Kuhlmann. Over nontrivially valued henselian fields of positive characteristic with separable completion, successive spaces of linear parts determine the optimal slope for correcting an approximate zero of a nonzero additive system. A recursive family attains the sharp uniform bound for prescribed column degree bounds, number of outputs and field p-degree. The last failing precision is eventually affine for every nonzero additive system precisely when the field is inseparably defectless.",
   "keywords": [
     "maximal valued fields",
+    "extremal valued fields",
     "additive polynomials",
     "spherical completeness",
     "optimal approximation",
+    "strong approximation",
     "Frobenius"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/spherical-completeness-additive-polynomial-maps-maximal-valued-fields",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
   ]
 }
